@@ -200,6 +200,10 @@
   .karte .zeit{color:var(--gold)}
   .karte h3{font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.6vw,34px);line-height:1.2;margin:10px 0 14px}
   .karte .bild.poster{background:#3d3127}
+  .karte.breit{grid-column:1/-1;flex-direction:row}
+  .karte.breit .bild{flex:1 1 50%;aspect-ratio:auto;min-height:340px}
+  .karte.breit .bild img{width:100%;height:100%;object-fit:cover}
+  .karte.breit .text{flex:1 1 50%;justify-content:center}
   .karte .bild.poster img{object-fit:contain;padding:14px 0}
   .karte p{color:var(--leise);max-width:44ch;margin-bottom:26px;flex:1}
 
@@ -226,6 +230,8 @@
     .gericht .bild{aspect-ratio:4/3}
     .gericht.dreh .bild{order:0}
     .saison-reihe{grid-template-columns:1fr}
+    .karte.breit{flex-direction:column}
+    .karte.breit .bild{aspect-ratio:3/2;min-height:0}
     .fuss-raster{grid-template-columns:1fr}
   }
   @media (prefers-reduced-motion:reduce){
@@ -458,6 +464,15 @@
           <h3>Silvester mit DJ</h3>
           <p>Ein festliches Menu mit Auster, Hummer und Rinderfilet Rossini, Champagner um Mitternacht und danach DJ bis 2 Uhr früh. 169 € pro Person.</p>
           <a class="knopf" href="silvester-wien.html">Mehr Details</a>
+        </div>
+      </article>
+      <article class="karte breit" data-bis="2026-12-15" lang="en">
+        <div class="bild"><img src="VIENERO-Gala-Tafel.webp" alt="Festive candlelit table for the New Year's Eve Gala Dinner" loading="lazy"></div>
+        <div class="text">
+          <p class="label zeit">31 December 2026 · only 50 seats</p>
+          <h3>New Year's Eve Gala Dinner</h3>
+          <p>Seven courses with wine pairing, Bellini, cocktails and Crémant at midnight in an exclusive hall in the city centre, two minutes from St. Stephen's Cathedral. 379 € per person.</p>
+          <a class="knopf" href="new-years-eve-gala-dinner-vienna.html">Discover the Gala</a>
         </div>
       </article>
     </div>
