@@ -161,8 +161,9 @@
    Keine Cookies, kein Speicher im Browser, keine IP, keine Kennung. Gespeichert werden nur
    Seite, Herkunft (z. B. google.com), Geraetetyp und Browsersprache.
    Firmenerkennung (seit 02.12.2026): Beim ersten Aufruf eines Besuchs und auf jeder Feier-Seite
-   fragt die Seite bei ipapi.is (Berlin, Deutschland) ab, wem das Netz gehoert. Nur wenn
-   es eine Firma, Behoerde, Bank oder Hochschule ist, geht deren Name mit. Privatanschluesse,
+   fragt die Seite bei ipapi.is (Berlin, Deutschland) ab, wem das Netz gehoert und wie der
+   Anschluss heisst (Reverse DNS). Nur wenn es eine Firma, Behoerde, Bank oder Hochschule ist,
+   geht deren Name bzw. Domain mit. Privatanschluesse,
    Mobilfunk und Internetanbieter ergeben nichts. Die IP-Adresse wird nie gespeichert. */
 (function () {
   try {
@@ -196,6 +197,29 @@
     /* ipapi.is ohne Schluessel liefert nur den Namen des Netzinhabers. Internetanbieter, Mobilfunk,
        Rechenzentren und Cloud werden hier ausgefiltert, uebrig bleiben Firmen, Behoerden, Banken, Hochschulen. */
     var ANBIETER = /(\b(a1|telekom|t-mobile|magenta|hutchison|drei|upc|liwest|kabelplus|kabel|cable|vodafone|swisscom|sunrise|salt mobile|orange|telefonica|o2|1&1|versatel|netcologne|ewe tel|starlink|cloudflare|google|amazon|aws|microsoft|azure|akamai|fastly|apple|meta|facebook|ovh|hetzner|ionos|strato|world4you|digitalocean|linode|vultr|contabo|leaseweb|m247|datacamp|zscaler|nordvpn|proton|mullvad|private internet|isp|broadband|breitband|glasfaser|fiber|fibre|mobile|mobil|wireless|telecom|telecommunication|telekommunikation|communications|internet|hosting|host|datacenter|data center|rechenzentrum|cloud|server|colocation|vpn|proxy|liberty global)\b)|^as\d+/i;
+    /* Reverse DNS: Viele Firmen mit fester IP haben einen Namen wie mail.kanzlei-huber.at.
+       Daraus wird nur die Domain der Firma genommen. Anschluesse von Internetanbietern
+       (z. B. 91-115-1-1.adsl.highway.telekom.at) und Cloud-Dienste ergeben nichts. */
+    var ANBIETER_DOMAINS = /(^|\.)(a1\.net|aon\.at|a1\.at|telekom\.at|magenta\.at|t-mobile\.at|upc\.at|chello\.at|drei\.at|3\.at|hutchison\.at|tele2\.at|liwest\.at|kabelplus\.at|salzburg-ag\.at|cablelink\.at|kabsi\.at|inode\.at|utanet\.at|sil\.at|t-ipconnect\.de|telekom\.de|dtag\.de|vodafone\.de|vodafone\.\w+|kabel-deutschland\.de|unitymedia\.de|versatel\.de|1und1\.de|ewe-ip-backbone\.de|netcologne\.de|o2online\.de|m-online\.net|swisscom\.ch|bluewin\.ch|sunrise\.ch|cablecom\.ch|upc\.ch|amazonaws\.com|googleusercontent\.com|1e100\.net|cloudfront\.net|akamaitechnologies\.com|cloudflare\.com|your-server\.de|hetzner\.\w+|ovh\.\w+|linode\.com|digitalocean\.com|starlinkisp\.net|comcast\.net|verizon\.net|btcentralplus\.com|bt\.com|sky\.com|virginm\.net|orange\.fr|wanadoo\.fr|free\.fr|proxad\.net|sfr\.net|bbox\.fr|telecomitalia\.it|tim\.it|fastwebnet\.it|kpn\.net|ziggo\.nl|telefonica\.\w+|rima-tde\.net|otenet\.gr|ttnet\.com\.tr|superonline\.net|t-com\.hr|t-home\.hu|upcbroadband\.cz|chello\.\w+)$/i;
+    function firmenDomain(host) {
+      host = String(host || '').toLowerCase().replace(/\.$/, '');
+      if (!host || host.indexOf('.') < 0) return '';
+      if (/\d{1,3}[-.]\d{1,3}[-.]\d{1,3}/.test(host)) return '';          /* IP steckt im Namen: Privatanschluss */
+      if (/(^|[.-])(dyn|dynamic|dsl|adsl|vdsl|cable|kabel|pool|dial|dialup|ppp|mobile|mobil|lte|5g|fttx|ftth|cust|customer|client|broadband|res|residential|home|static-ip)([.-]|\d|$)/.test(host)) return '';
+      var teile = host.split('.');
+      var n = /^(co|or|ac|gv|com|net|org)\.[a-z]{2}$/.test(teile.slice(-2).join('.')) ? 3 : 2;
+      var dom = teile.slice(-n).join('.');
+      if (ANBIETER_DOMAINS.test(dom) || ANBIETER.test(dom.replace(/\.[a-z.]+$/, ''))) {
+        /* Feste IP beim Anbieter, z. B. huber-gmbh.static.a1.net: der vordere Name ist oft die Firma */
+        var vorne = teile[0];
+        if (teile.length >= 4 && /^[a-z][a-z-]{4,40}$/.test(vorne) &&
+            !/^(static|dynamic|router|gateway|gw|mail|smtp|mx|vpn|host|server|cpe|pool|nat|cgnat|proxy|firewall|fw|core|edge|border|bras|bng|unknown|unassigned|reverse|business|kunde|customer|client|office|www)$/.test(vorne)) {
+          return (vorne + ' (Anschluss ' + dom + ')').slice(0, 80);
+        }
+        return '';
+      }
+      return dom.slice(0, 80);
+    }
     /* Abfrage bei ipapi.is: der Firmenname geht immer mit, Ort und Netz nur mit Zustimmung. Die IP-Adresse selbst wird nicht gespeichert. */
     function ortHolen(fertig) {
       var erledigt = false;
@@ -209,6 +233,8 @@
           var asn = txt(j.asn).replace(/^AS\d+\s*/i, '').trim();
           var o = {};
           if (name && name.length > 2 && !ANBIETER.test(name)) o.firma = name.slice(0, 100);
+          var dom = firmenDomain(j.hostname);
+          if (dom) { o.domain = dom; if (!o.firma) o.firma = dom; }
           o.ort = [j.city, j.region && j.region !== j.city ? j.region : ''].filter(Boolean).join(', ').slice(0, 60);
           o.land = String(j.country || '').slice(0, 40);
           o.netz = (name || asn).slice(0, 80);
@@ -219,7 +245,7 @@
     /* Erkannte Firma als eigener Eintrag (typ 'firma', Blatt "Firmen"); zaehlt nicht als Besuch */
     function firmaSenden(o) {
       if (!o.firma) return;
-      senden(JSON.stringify({ typ: 'firma', firma: o.firma,
+      senden(JSON.stringify({ typ: 'firma', firma: o.firma, domain: o.domain || '',
         seite: location.pathname, herkunft: herkunft, geraet: geraet, sprache: (navigator.language || '').slice(0, 2) }));
     }
     function senden(b) {
