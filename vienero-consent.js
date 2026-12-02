@@ -159,7 +159,11 @@
 
 /* VIENERO Besucherzaehler: zaehlt Seitenaufrufe anonym in der eigenen Google Tabelle.
    Keine Cookies, kein Speicher im Browser, keine IP, keine Kennung. Gespeichert werden nur
-   Seite, Herkunft (z. B. google.com), Geraetetyp und Browsersprache. */
+   Seite, Herkunft (z. B. google.com), Geraetetyp und Browsersprache.
+   Firmenerkennung (seit 02.12.2026): Beim ersten Aufruf eines Besuchs und auf jeder Feier-Seite
+   fragt die Seite bei ipapi.is (Berlin, Deutschland) ab, wem das Netz gehoert. Nur wenn
+   es eine Firma, Behoerde, Bank oder Hochschule ist, geht deren Name mit. Privatanschluesse,
+   Mobilfunk und Internetanbieter ergeben nichts. Die IP-Adresse wird nie gespeichert. */
 (function () {
   try {
     var ua = navigator.userAgent || '';
@@ -187,33 +191,57 @@
     var ziel = 'https://script.google.com/macros/s/AKfycbx4_5Qh1dGi-EBwv_Fz3uUpVO4S-TRnhfEq2SbcNCjtyJXAkBORKECpc1W3AW6Rqy3H/exec';
     var zugestimmt = false;
     try { zugestimmt = localStorage.getItem('vienero_consent_v3') === 'yes'; } catch (e) {}
-    /* Nur mit Zustimmung: ungefaehrer Ort und Internetanbieter ueber ipapi.co. Die IP-Adresse selbst wird nicht gespeichert. */
+    /* Feier-Seiten: hier wird jeder Aufruf auf die Firma geprueft, nicht nur der erste des Besuchs */
+    var feier = /veranstaltungen|weihnachtsfeier|firmenfeier|corporate-events|catering|group-dining|gruppen-restaurant/.test(location.pathname);
+    /* ipapi.is ohne Schluessel liefert nur den Namen des Netzinhabers. Internetanbieter, Mobilfunk,
+       Rechenzentren und Cloud werden hier ausgefiltert, uebrig bleiben Firmen, Behoerden, Banken, Hochschulen. */
+    var ANBIETER = /(\b(a1|telekom|t-mobile|magenta|hutchison|drei|upc|liwest|kabelplus|kabel|cable|vodafone|swisscom|sunrise|salt mobile|orange|telefonica|o2|1&1|versatel|netcologne|ewe tel|starlink|cloudflare|google|amazon|aws|microsoft|azure|akamai|fastly|apple|meta|facebook|ovh|hetzner|ionos|strato|world4you|digitalocean|linode|vultr|contabo|leaseweb|m247|datacamp|zscaler|nordvpn|proton|mullvad|private internet|isp|broadband|breitband|glasfaser|fiber|fibre|mobile|mobil|wireless|telecom|telecommunication|telekommunikation|communications|internet|hosting|host|datacenter|data center|rechenzentrum|cloud|server|colocation|vpn|proxy|liberty global)\b)|^as\d+/i;
+    /* Abfrage bei ipapi.is: der Firmenname geht immer mit, Ort und Netz nur mit Zustimmung. Die IP-Adresse selbst wird nicht gespeichert. */
     function ortHolen(fertig) {
       var erledigt = false;
       var ende = function (o) { if (!erledigt) { erledigt = true; fertig(o || {}); } };
-      setTimeout(function () { ende(); }, 2000);
+      setTimeout(function () { ende(); }, 2500);
       try {
-        fetch('https://ipapi.co/json/').then(function (r) { return r.json(); }).then(function (j) {
+        fetch('https://api.ipapi.is/').then(function (r) { return r.json(); }).then(function (j) {
           if (!j || j.error) return ende();
-          ende({ ort: [j.postal, j.city].filter(Boolean).join(' ').slice(0, 60),
-                 land: String(j.country_name || '').slice(0, 40),
-                 netz: String(j.org || '').slice(0, 80) });
+          var txt = function (v) { return typeof v === 'string' ? v : (v && (v.name || v.org)) || ''; };
+          var name = txt(j.company).trim();
+          var asn = txt(j.asn).replace(/^AS\d+\s*/i, '').trim();
+          var o = {};
+          if (name && name.length > 2 && !ANBIETER.test(name)) o.firma = name.slice(0, 100);
+          o.ort = [j.city, j.region && j.region !== j.city ? j.region : ''].filter(Boolean).join(', ').slice(0, 60);
+          o.land = String(j.country || '').slice(0, 40);
+          o.netz = (name || asn).slice(0, 80);
+          ende(o);
         }).catch(function () { ende(); });
       } catch (e) { ende(); }
+    }
+    /* Erkannte Firma als eigener Eintrag (typ 'firma', Blatt "Firmen"); zaehlt nicht als Besuch */
+    function firmaSenden(o) {
+      if (!o.firma) return;
+      senden(JSON.stringify({ typ: 'firma', firma: o.firma,
+        seite: location.pathname, herkunft: herkunft, geraet: geraet, sprache: (navigator.language || '').slice(0, 2) }));
     }
     function senden(b) {
       if (navigator.sendBeacon) navigator.sendBeacon(ziel, new Blob([b], { type: 'text/plain;charset=utf-8' }));
       else fetch(ziel, { method: 'POST', body: b, keepalive: true, mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' } });
     }
     if (zugestimmt && neu) {
+      /* wie bisher: mit Zustimmung Besuch samt Ort, dazu die Firma */
       ortHolen(function (o) {
         var d = JSON.parse(body); d.ort = o.ort || ''; d.land = o.land || ''; d.netz = o.netz || '';
         senden(JSON.stringify(d));
+        firmaSenden(o);
       });
-    } else senden(body);
+    } else {
+      /* Besuch sofort zaehlen, die Firmenabfrage laeuft danach und kann den Besuch nicht verlieren */
+      senden(body);
+      if (neu || feier) ortHolen(firmaSenden);
+    }
 
     /* Wer im Hinweis zustimmt, wird einmal mit Ort nachgetragen (zaehlt nicht als neuer Besuch) */
     window.vnOrt = function () {
+      zugestimmt = true;
       ortHolen(function (o) {
         if (!o.land) return;
         senden(JSON.stringify({ typ: 'besuch', seite: '/ort ' + location.pathname, herkunft: '', geraet: geraet,
