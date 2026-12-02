@@ -85,11 +85,21 @@
         b.setAttribute('aria-pressed', b === knopf ? 'true' : 'false');
       });
     }
+    /* Nach der Wahl des Tages zum Kalender scrollen, damit der Gast die freien Uhrzeiten sofort sieht */
+    function zeigen() {
+      try {
+        var r = rahmen.getBoundingClientRect();
+        if (r.top > window.innerHeight * 0.45 || r.top < 0) {
+          var y = (window.scrollY || window.pageYOffset) + r.top - 12;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+      } catch (e) {}
+    }
     div.addEventListener('click', function (ev) {
       var b = ev.target.closest ? ev.target.closest('button') : null;
       if (!b) return;
       if (b.hasAttribute('data-pax')) { pax = +b.getAttribute('data-pax'); waehlen('pax', b); if (tag !== null) laden(); }
-      if (b.hasAttribute('data-tag')) { tag = b.getAttribute('data-tag'); waehlen('tag', b); laden(); }
+      if (b.hasAttribute('data-tag')) { tag = b.getAttribute('data-tag'); waehlen('tag', b); laden(); zeigen(); }
       if (window.vnKlick) window.vnKlick('reservieren');
     });
 
