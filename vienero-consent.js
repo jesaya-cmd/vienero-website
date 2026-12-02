@@ -115,6 +115,21 @@
       de: {res: 'Tisch reservieren', tel: 'Anrufen', info: '★ 4,4 auf Google · über 1.500 Bewertungen'}
     };
     var L = LL[lg] || LL.de;
+    /* Text nach Wiener Uhrzeit: tagsueber fuer heute Abend, spaet abends fuer morgen, donnerstags fuers Wochenende */
+    var ZT = {
+      de: {abend: 'Heute Abend reservieren', morgen: 'Morgen reservieren', we: 'Wochenende reservieren'},
+      en: {abend: 'Book for tonight', morgen: 'Book for tomorrow', we: 'Book for the weekend'},
+      fr: {abend: 'Réserver pour ce soir', morgen: 'Réserver pour demain', we: 'Réserver pour le week-end'},
+      it: {abend: 'Prenota per stasera', morgen: 'Prenota per domani', we: 'Prenota per il weekend'}
+    };
+    var Z = ZT[lg] || ZT.de, vorwahl = '';
+    try {
+      var w = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Vienna' }));
+      var st = w.getHours(), wt = w.getDay();
+      if (wt === 4 && st >= 9 && st < 18) { L.res = Z.we; }
+      else if (st >= 9 && st < 18) { L.res = Z.abend; vorwahl = 'heute'; }
+      else if (st >= 21) { L.res = Z.morgen; vorwahl = 'morgen'; }
+    } catch (e) {}
     var css = document.createElement('style');
     css.textContent =
       '#vnLeiste{position:fixed;left:0;right:0;bottom:0;z-index:9000;background:rgba(47,49,51,.97);color:#F8F5EE;' +
@@ -133,7 +148,7 @@
       '#vnLeiste .r{gap:8px}body.vnPlatz{padding-bottom:0}}';
     document.head.appendChild(css);
     var anker = document.getElementById('reservieren') || document.getElementById('reserve');
-    var ziel = anker ? '#' + anker.id : (lg === 'en' ? 'book-a-table.html' : 'reservierung.html');
+    var ziel = anker ? '#' + anker.id : (lg === 'en' ? 'book-a-table.html' : 'reservierung.html') + (vorwahl ? '?tag=' + vorwahl : '');
     var d = document.createElement('div');
     d.id = 'vnLeiste';
     d.innerHTML = '<div class="i">' + L.info + '</div><div class="r">' +
@@ -141,6 +156,11 @@
       '<a class="n" href="tel:+4319137005">' + L.tel + '</a></div>';
     document.body.appendChild(d);
     document.body.classList.add('vnPlatz');
+    /* Springt die Leiste nur zur Box auf derselben Seite, dort gleich den passenden Tag waehlen */
+    if (anker && vorwahl) d.querySelector('.y').addEventListener('click', function () {
+      var k = document.querySelectorAll('#vnBuchen [data-gruppe="tag"] button')[vorwahl === 'heute' ? 0 : 1];
+      if (k && k.getAttribute('aria-pressed') !== 'true') setTimeout(function () { k.click(); }, 450);
+    });
     var breit = window.innerWidth > 760;
     var start = (p === '/' || /index\.html$|\/en\.html$/.test(p)) ? (breit ? 260 : window.innerHeight * 0.7) : (breit ? 0 : 160);
     function pruefen() {

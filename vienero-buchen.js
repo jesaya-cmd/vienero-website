@@ -10,11 +10,21 @@
     de: { titel: 'Tisch in einer Minute reservieren', sub: 'Kostenlos, ohne Anmeldung, Bestätigung sofort per Mail.',
       pers: 'Personen', tag: 'Wann?', heute: 'Heute', morgen: 'Morgen', anders: 'Anderer Tag',
       wt: ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'], lade: 'Der Kalender lädt ein paar Sekunden. Lieber anrufen?',
-      tel: '01 913 70 05', gross: 'Ab 9 Personen bitte kurz anrufen.' },
+      tel: '01 913 70 05', gross: 'Ab 9 Personen bitte kurz anrufen.',
+      anlass: '<b>Geburtstag, Jahrestag oder Geschäftsessen?</b> Schreib es bei der Reservierung dazu, wir bereiten etwas vor.',
+      presse: 'Bekannt aus Falstaff und KURIER freizeit', quelle: 'Google Bewertung',
+      zitate: [['Hervorragendes Essen, tolle Qualität und ein unglaublich schneller und aufmerksamer Service.', 'Karolina H.'],
+               ['Wer rundum perfekten Genuss erleben will, geht ins Vienero.', 'Peter K.'],
+               ['Ich habe hier einen rundum gelungenen Abend verbracht.', 'Maria D.']] },
     en: { titel: 'Book your table in one minute', sub: 'Free of charge, no account needed, instant confirmation by email.',
       pers: 'Guests', tag: 'When?', heute: 'Today', morgen: 'Tomorrow', anders: 'Other date',
       wt: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], lade: 'The calendar takes a few seconds to load. Prefer to call?',
-      tel: '+43 1 913 70 05', gross: 'For 9 or more guests please give us a call.' }
+      tel: '+43 1 913 70 05', gross: 'For 9 or more guests please give us a call.',
+      anlass: '<b>Birthday, anniversary or business dinner?</b> Mention it when you book and we will prepare something.',
+      presse: 'As featured in Falstaff and KURIER freizeit', quelle: 'Google review, translated from German',
+      zitate: [['Excellent food, great quality and incredibly fast, attentive service.', 'Karolina H.'],
+               ['Anyone who wants all round perfect enjoyment goes to Vienero.', 'Peter K.'],
+               ['I spent a thoroughly successful evening here.', 'Maria D.']] }
   };
 
   function zwei(n) { return ('0' + n).slice(-2); }
@@ -43,6 +53,12 @@
       '.vnb .vnb-hinweis a{color:#2F3133;text-decoration:none;border-bottom:1px solid #C8A76A;white-space:nowrap}' +
       '.vnb iframe{display:block;width:100%;height:700px;border:0;border-radius:12px;background:#fff}' +
       '.vnb .vnb-klein{font-size:12px;color:rgba(47,49,51,.6);margin:10px 0 0;text-align:center}' +
+      '.vnb .vnb-anlass{font-size:13px;line-height:1.5;color:rgba(47,49,51,.78);background:#FBF8F1;border-left:3px solid #C8A76A;border-radius:0 10px 10px 0;padding:9px 12px;margin:0 0 10px}' +
+      '.vnb .vnb-anlass b{color:#2F3133;font-weight:600}' +
+      '.vnb .vnb-vertrauen{margin:14px 0 0;padding-top:12px;border-top:1px solid #EFE8DA;text-align:center}' +
+      '.vnb .vnb-zitat{font-family:Fraunces,Georgia,serif;font-size:15px;line-height:1.45;color:#2F3133;margin:0 0 4px}' +
+      '.vnb .vnb-wer{font-size:11.5px;color:rgba(47,49,51,.6);margin:0 0 8px}' +
+      '.vnb .vnb-presse{display:inline-block;font:600 10.5px/1.4 Inter,system-ui,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#8E7134;text-decoration:none}' +
       '@media (max-width:560px){.vnb{padding:18px 14px}.vnb iframe{height:660px}}';
     document.head.appendChild(css);
 
@@ -63,13 +79,19 @@
     html += '</div><span class="vnb-l">' + t.tag + '</span><div class="vnb-reihe" data-gruppe="tag">';
     for (var k = 0; k < tage.length; k++) html += '<button type="button" data-tag="' + iso(tage[k].d) + '" aria-pressed="false">' + tage[k].n + '</button>';
     html += '<button type="button" data-tag="" aria-pressed="false">' + t.anders + '</button></div>' +
+      '<p class="vnb-anlass">' + t.anlass + '</p>' +
       '<p class="vnb-hinweis">' + t.lade + ' <a href="tel:+4319137005">' + t.tel + '</a></p>';
+    /* Echte Google Bewertungen (wortgetreu gekuerzt), jeden Tag eine andere */
+    var z = t.zitate[Math.floor(Date.now() / 864e5) % t.zitate.length];
+    var vertrauen = '<div class="vnb-vertrauen"><p class="vnb-zitat">' + (lang === 'en' ? '“' : '„') + z[0] + (lang === 'en' ? '”' : '“') + '</p>' +
+      '<p class="vnb-wer">' + z[1] + ' · ★★★★★ ' + t.quelle + '</p>' +
+      '<a class="vnb-presse" href="' + (lang === 'en' ? 'in-the-press.html' : 'bekannt-aus.html') + '">' + t.presse + '</a></div>';
 
     var eigenerRahmen = document.getElementById('tfRahmen');
     var div = document.createElement('div');
     div.className = 'vnb';
     div.innerHTML = html + (eigenerRahmen ? '' : '<iframe title="' + t.titel + '" loading="lazy"></iframe>') +
-      '<p class="vnb-klein">' + t.gross + '</p>';
+      '<p class="vnb-klein">' + t.gross + '</p>' + vertrauen;
     box.appendChild(div);
     var rahmen = eigenerRahmen || div.querySelector('iframe');
 
@@ -102,6 +124,16 @@
       if (b.hasAttribute('data-tag')) { tag = b.getAttribute('data-tag'); waehlen('tag', b); laden(); zeigen(); }
       if (window.vnKlick) window.vnKlick('reservieren');
     });
+
+    /* Kommt der Gast ueber die Leiste "Tisch fuer heute Abend" (?tag=heute oder ?tag=morgen), ist der Tag schon gewaehlt */
+    try {
+      var vor = new URLSearchParams(location.search).get('tag');
+      var idx = vor === 'heute' ? 0 : (vor === 'morgen' ? 1 : -1);
+      if (idx >= 0) {
+        var vk = div.querySelectorAll('[data-gruppe="tag"] button')[idx];
+        if (vk) { tag = vk.getAttribute('data-tag'); waehlen('tag', vk); laden(); setTimeout(zeigen, 400); }
+      }
+    } catch (e) {}
 
     /* Ohne eigenen Rahmen: Kalender laden, sobald die Box in Sicht kommt */
     if (!eigenerRahmen) {
