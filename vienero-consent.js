@@ -177,6 +177,173 @@
   else leiste();
 })();
 
+/* VIENERO Aperitivo Einladung: nur fuer Besucher, die gerade gehen wollen, ohne zu reservieren.
+   Am Computer, wenn die Maus nach oben aus dem Fenster geht; am Handy nach einer Weile auf der Seite,
+   aber nie, solange jemand im Buchungskalender tippt. Pro Besucher hoechstens einmal in 30 Tagen.
+   Der Gast traegt APERITIVO bei TheFork unter Sonderwuensche ein, so steht es im TheFork Manager. */
+(function () {
+  try {
+    var p = location.pathname;
+    /* Wer gebucht hat, bekommt die Einladung danach nicht mehr */
+    if (/danke-reservierung/.test(p)) { try { localStorage.setItem('vn_aperitivo', 'gebucht|' + Date.now()); } catch (e) {} return; }
+    if (/impressum|datenschutz|presse|service|aktion|preopening|freunde|jobs|karriere/.test(p)) return;
+    var lg = (document.documentElement.lang || 'de').slice(0, 2).toLowerCase() === 'de' ? 'de' : 'en';
+    var T = {
+      de: {kick: 'Kleine Einladung', titel: 'Ein Glas Prosecco zur Begrüßung',
+           text: 'Reservier jetzt deinen Tisch und füg im letzten Schritt diesen Code bei Sonderwünsche ein. Wir begrüßen dich dann mit einem Glas Prosecco pro Person.',
+           klein: 'Gilt für Reservierungen über vienero.at.',
+           ja: 'Tisch reservieren', nein: 'Nein danke',
+           kopie: 'Code kopieren', kopiert: 'Kopiert ✓',
+           uhr: function (n) { return 'Diese Einladung gilt noch ' + n + ' Sekunden'; },
+           merk: 'Nicht vergessen: im letzten Schritt <b>APERITIVO</b> bei Sonderwünsche einfügen, dann wartet ein Glas Prosecco auf dich.',
+           seite: 'reservierung.html'},
+      en: {kick: 'A little invitation', titel: 'A glass of Prosecco to welcome you',
+           text: 'Book your table now and paste this code into the special requests field at the last step. We will welcome you with a glass of Prosecco per person.',
+           klein: 'Valid for bookings made on vienero.at.',
+           ja: 'Book a table', nein: 'No thanks',
+           kopie: 'Copy code', kopiert: 'Copied ✓',
+           uhr: function (n) { return 'This invitation is valid for ' + n + ' more seconds'; },
+           merk: 'Remember: paste <b>APERITIVO</b> into special requests at the last step and a glass of Prosecco is waiting for you.',
+           seite: 'book-a-table.html'}
+    }[lg];
+    var KEY = 'vn_aperitivo';
+    function lies() { try { return (localStorage.getItem(KEY) || '').split('|'); } catch (e) { return ['x']; } }
+    function merke(v) { try { localStorage.setItem(KEY, v + '|' + Date.now()); } catch (e) {} }
+    function ga(a) { try { window.gtag('event', 'aperitivo_einladung', { aktion: a }); } catch (e) {} }
+    var st = lies(), art = st[0], zeit = +st[1] || 0;
+    function kopieren(knopf) {
+      var fertig = function () { knopf.textContent = T.kopiert; };
+      try {
+        if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText('APERITIVO').then(fertig, alt); return; }
+      } catch (e) {}
+      alt();
+      function alt() {
+        try {
+          var f = document.createElement('textarea');
+          f.value = 'APERITIVO'; f.setAttribute('readonly', ''); f.style.cssText = 'position:fixed;top:-100px;opacity:0';
+          document.body.appendChild(f); f.select(); document.execCommand('copy'); f.remove(); fertig();
+        } catch (e) {}
+      }
+    }
+
+    function erinnern() {
+      var n = 0;
+      (function warte() {
+        var box = document.querySelector('#vnBuchen .vnb') || document.querySelector('.vnb');
+        if (!box) { if (++n < 30) setTimeout(warte, 300); return; }
+        if (box.querySelector('.vn-ap-merk')) return;
+        var m = document.createElement('p');
+        m.className = 'vn-ap-merk';
+        m.innerHTML = T.merk + ' <button type="button" style="margin-left:4px;background:#C8A76A;color:#2F3133;border:0;border-radius:999px;padding:4px 10px;font:600 12px Inter,system-ui,sans-serif;cursor:pointer">' + T.kopie + '</button>';
+        m.style.cssText = 'margin:0 0 14px;padding:10px 12px;border-radius:10px;background:#2F3133;color:#F8F5EE;font:13px/1.5 Inter,system-ui,sans-serif';
+        m.querySelector('button').addEventListener('click', function () { kopieren(this); });
+        box.insertBefore(m, box.firstChild);
+      })();
+    }
+    if (art === 'ja' && Date.now() - zeit < 3 * 864e5) {
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', erinnern); else erinnern();
+    }
+    if (art === 'x' || (art && Date.now() - zeit < 30 * 864e5)) return;
+
+    var offen = false, imKalender = false, startZeit = Date.now();
+    /* Tippt jemand im TheFork Kalender, wird die Seite unscharf: dann nie per Zeit stoeren */
+    window.addEventListener('blur', function () {
+      setTimeout(function () { if (document.activeElement && document.activeElement.tagName === 'IFRAME') imKalender = true; }, 0);
+    });
+
+    function zeigen(grund) {
+      if (offen || document.getElementById('vnConsent') || document.hidden) return;
+      offen = true; merke('gesehen'); ga('gezeigt_' + grund);
+      var css = document.createElement('style');
+      css.textContent =
+        '#vnAp{position:fixed;inset:0;z-index:9500;background:rgba(30,31,33,.55);display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;transition:opacity .25s}' +
+        '#vnAp.da{opacity:1}' +
+        '#vnAp .k{position:relative;max-width:400px;width:100%;background:#F8F5EE;color:#2F3133;border-radius:20px;padding:30px 26px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.28);font:15px/1.55 Inter,system-ui,sans-serif}' +
+        '#vnAp .kk{font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:2.4px;text-transform:uppercase;color:#8E7134;margin:0 0 12px}' +
+        '#vnAp h2{font:400 26px/1.2 Fraunces,Georgia,serif;margin:0 0 12px}' +
+        '#vnAp p{margin:0 0 12px}' +
+        '#vnAp b{font-weight:700;letter-spacing:1px;color:#8E7134}' +
+        '#vnAp .kl{font-size:11.5px;color:rgba(47,49,51,.6);margin:0 0 14px}' +
+        '#vnAp .code{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1.5px dashed #C8A76A;border-radius:12px;padding:8px 8px 8px 16px;margin:0 0 10px;background:#fff}' +
+        '#vnAp .code span{font:700 18px/1 Inter,system-ui,sans-serif;letter-spacing:3px;color:#8E7134}' +
+        '#vnAp .code button{background:#2F3133;color:#F8F5EE;border:0;border-radius:999px;padding:9px 14px;font:600 12.5px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}' +
+        '#vnAp .uhr{font-size:11.5px;color:rgba(47,49,51,.6);margin:0 0 6px}' +
+        '#vnAp .balken{height:3px;background:#EFE8DA;border-radius:3px;overflow:hidden;margin:0 0 16px}' +
+        '#vnAp .balken i{display:block;height:100%;width:100%;background:#C8A76A;transform-origin:left;transition:transform 1s linear}' +
+        '#vnAp a,#vnAp button.n{display:block;width:100%;box-sizing:border-box;border-radius:999px;padding:14px;font:600 14px Inter,system-ui,sans-serif;letter-spacing:.4px;text-decoration:none;cursor:pointer}' +
+        '#vnAp a{background:#C8A76A;color:#2F3133;border:0;margin-bottom:8px}' +
+        '#vnAp button.n{background:none;border:0;color:rgba(47,49,51,.65);padding:8px}' +
+        '#vnAp .x{position:absolute;top:10px;right:12px;background:none;border:0;font-size:24px;line-height:1;color:rgba(47,49,51,.5);cursor:pointer;padding:6px}' +
+        '@media (max-width:560px){#vnAp{align-items:flex-end;padding:0}#vnAp .k{border-radius:20px 20px 0 0;padding:28px 22px calc(18px + env(safe-area-inset-bottom))}}';
+      document.head.appendChild(css);
+      var hier = document.getElementById('vnBuchen');
+      var d = document.createElement('div');
+      d.id = 'vnAp';
+      d.setAttribute('role', 'dialog');
+      d.setAttribute('aria-modal', 'true');
+      d.setAttribute('aria-label', T.titel);
+      d.innerHTML = '<div class="k"><button class="x" type="button" aria-label="' + T.nein + '">×</button>' +
+        '<p class="kk">' + T.kick + '</p><h2>' + T.titel + '</h2><p>' + T.text + '</p>' +
+        '<div class="code"><span>APERITIVO</span><button type="button" class="kp">' + T.kopie + '</button></div>' +
+        '<p class="kl">' + T.klein + '</p>' +
+        '<p class="uhr" aria-hidden="true">' + T.uhr(30) + '</p><div class="balken" aria-hidden="true"><i></i></div>' +
+        '<a href="' + (hier ? '#vnBuchen' : T.seite) + '">' + T.ja + '</a>' +
+        '<button class="n" type="button">' + T.nein + '</button></div>';
+      document.body.appendChild(d);
+      requestAnimationFrame(function () { d.classList.add('da'); });
+      try { d.querySelector('a').focus({ preventScroll: true }); } catch (e) {}
+      /* Echter Countdown: laeuft er ab, schliesst sich das Fenster und kommt 30 Tage nicht wieder.
+         Er laeuft nur, solange die Seite sichtbar ist. Wer den Code kopiert oder auf Reservieren tippt, hat angenommen. */
+      var rest = 30, uhr = d.querySelector('.uhr'), balken = d.querySelector('.balken i');
+      var takt = setInterval(function () {
+        if (document.hidden) return;
+        rest--;
+        uhr.textContent = T.uhr(rest);
+        balken.style.transform = 'scaleX(' + (rest / 30) + ')';
+        if (rest <= 0) { clearInterval(takt); merke('abgelaufen'); ga('abgelaufen'); zu(); }
+      }, 1000);
+      var angenommen = false;
+      function nein() { if (!angenommen) merke('nein'); zu(); }
+      function annehmen() {
+        angenommen = true;
+        if (takt) { clearInterval(takt); takt = null; }
+        uhr.style.visibility = 'hidden'; d.querySelector('.balken').style.visibility = 'hidden';
+        merke('ja');
+      }
+      d.querySelector('.kp').addEventListener('click', function () { annehmen(); ga('kopiert'); kopieren(this); });
+      function zu() { if (takt) { clearInterval(takt); takt = null; } d.classList.remove('da'); setTimeout(function () { d.remove(); }, 260); document.removeEventListener('keydown', esc); }
+      function esc(e) { if (e.key === 'Escape') nein(); }
+      document.addEventListener('keydown', esc);
+      d.querySelector('a').addEventListener('click', function (e) {
+        annehmen(); ga('angenommen');
+        if (hier) { e.preventDefault(); zu(); hier.scrollIntoView({ behavior: 'smooth', block: 'start' }); erinnern(); }
+      });
+      d.querySelector('button.n').addEventListener('click', nein);
+      d.querySelector('.x').addEventListener('click', nein);
+      d.addEventListener('click', function (e) { if (e.target === d) nein(); });
+    }
+
+    var feinZeiger = window.matchMedia && window.matchMedia('(pointer:fine)').matches;
+    if (feinZeiger) {
+      /* Computer: Maus verlaesst das Fenster nach oben (Richtung Tab schliessen oder Adressleiste) */
+      document.addEventListener('mouseout', function (e) {
+        if (!e.relatedTarget && e.clientY <= 0 && Date.now() - startZeit > 6000) zeigen('maus');
+      });
+    } else {
+      /* Handy: auf der Reservierungsseite nach 35 Sekunden, sonst nach 50 Sekunden, nur wenn noch nicht im Kalender getippt */
+      var buchSeite = /reservierung|book-a-table/.test(p);
+      setTimeout(function () { if (!imKalender) zeigen('zeit'); }, buchSeite ? 35000 : 50000);
+    }
+    /* Ueberall: Wer kurz weg war (z. B. andere Restaurants verglichen) und zurueckkommt, ist unentschlossen */
+    var wegSeit = 0;
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) { wegSeit = Date.now(); return; }
+      if (wegSeit && Date.now() - wegSeit > 5000 && Date.now() - startZeit > 10000 && !imKalender) setTimeout(function () { zeigen('zurueck'); }, 600);
+      wegSeit = 0;
+    });
+  } catch (e) {}
+})();
+
 /* VIENERO Besucherzaehler: zaehlt Seitenaufrufe anonym in der eigenen Google Tabelle.
    Keine Cookies, kein Speicher im Browser, keine IP, keine Kennung. Gespeichert werden nur
    Seite, Herkunft (z. B. google.com), Geraetetyp und Browsersprache.
