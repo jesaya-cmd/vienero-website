@@ -271,7 +271,8 @@
         '#vnAp .balken{height:3px;background:#EFE8DA;border-radius:3px;overflow:hidden;margin:0 0 16px}' +
         '#vnAp .balken i{display:block;height:100%;width:100%;background:#C8A76A;transform-origin:left;transition:transform 1s linear}' +
         '#vnAp a,#vnAp button.n{display:block;width:100%;box-sizing:border-box;border-radius:999px;padding:14px;font:600 14px Inter,system-ui,sans-serif;letter-spacing:.4px;text-decoration:none;cursor:pointer}' +
-        '#vnAp a{background:#C8A76A;color:#2F3133;border:0;margin-bottom:8px}' +
+        '#vnAp a{background:#C8A76A;color:#2F3133;border:0;margin-bottom:8px;outline:none}' +
+        '#vnAp a:focus-visible{box-shadow:0 0 0 3px #2F3133}' +
         '#vnAp button.n{background:none;border:0;color:rgba(47,49,51,.65);padding:8px}' +
         '#vnAp .x{position:absolute;top:10px;right:12px;background:none;border:0;font-size:24px;line-height:1;color:rgba(47,49,51,.5);cursor:pointer;padding:6px}' +
         '@media (max-width:560px){#vnAp{align-items:flex-end;padding:0}#vnAp .k{border-radius:20px 20px 0 0;padding:28px 22px calc(18px + env(safe-area-inset-bottom))}}';
@@ -291,7 +292,7 @@
         '<button class="n" type="button">' + T.nein + '</button></div>';
       document.body.appendChild(d);
       requestAnimationFrame(function () { d.classList.add('da'); });
-      try { d.querySelector('a').focus({ preventScroll: true }); } catch (e) {}
+      try { d.querySelector('.k').setAttribute('tabindex', '-1'); d.querySelector('.k').style.outline = 'none'; d.querySelector('.k').focus({ preventScroll: true }); } catch (e) {}
       /* Echter Countdown: laeuft er ab, schliesst sich das Fenster und kommt 30 Tage nicht wieder.
          Er laeuft nur, solange die Seite sichtbar ist. Wer den Code kopiert oder auf Reservieren tippt, hat angenommen. */
       var rest = 30, uhr = d.querySelector('.uhr'), balken = d.querySelector('.balken i');
