@@ -123,7 +123,7 @@
 <script src="vienero-consent.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
     --creme:#F7F3EC; --papier:#EFE9DF; --tinte:#23251F; --gruen:#26342B; --gold:#B8955A;
@@ -331,6 +331,8 @@
   .vbuehne .status{min-height:1.5em;font-family:var(--sans);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.82);margin-bottom:14px}
   .vbuehne .status b{color:#cfe3c2;font-weight:500}
   @media (min-width:861px){ .vbuehne .vtext .titel{font-size:clamp(30px,2.7vw,44px)} }
+  /* Laptops mit wenig Hoehe: Logo kleiner, Text dichter, Knoepfe nebeneinander, damit alles in den ersten Bildschirm passt */
+  @media (min-width:861px) and (max-height:860px){ main .vbuehne .vlogo{top:72px} main .vbuehne .vlogo img{width:clamp(180px,16vw,240px)} main .vbuehne .vtext{padding-top:232px;padding-bottom:24px} main .vbuehne .vtext .titel{margin:10px 0 10px} main .vbuehne .vtext p.ort{display:none} main .vbuehne .buehne-knoepfe{flex-wrap:nowrap;gap:10px} main .vbuehne .buehne-knoepfe .knopf{padding-left:20px;padding-right:20px;white-space:nowrap} }
   @media (max-width:860px){ .vbuehne .vtext{padding-bottom:84px !important} .vbuehne .vtext > .label,.vbuehne .bewertung{display:none} .vbuehne h1.vh1 img{width:min(62vw,260px)} .vbuehne h1.vh1 .label{font-size:11px;margin-top:10px} .vbuehne .status{font-size:11.5px;margin-bottom:12px} }
   .menu-teil{padding:clamp(80px,10vw,130px) clamp(16px,4vw,48px);text-align:center}
   .menu-intro{color:var(--leise);max-width:56ch;margin:18px auto 0}
@@ -484,10 +486,10 @@
       <article class="karte" data-bis="2027-01-01">
         <div class="bild"><img src="VIENERO-Aperitif.webp" alt="Champagner im Kübel und Gläser für den Silvesterabend im VIENERO." loading="lazy"></div>
         <div class="text">
-          <p class="label zeit">31. Dezember 2026</p>
+          <p class="label zeit">31. Dezember 2026 · ausgebucht</p>
           <h3>Silvester mit DJ</h3>
-          <p>Ein festliches Menu mit Auster, Hummer und Rinderfilet Rossini, Champagner um Mitternacht und danach DJ bis 2 Uhr früh. 169 € pro Person.</p>
-          <a class="knopf" href="silvester-wien.html">Mehr Details</a>
+          <p>Unser Silvesterabend ist ausgebucht, danke für das große Interesse! Mittags am 31. Dezember sind wir ab 12 Uhr ganz normal für dich da.</p>
+          <a class="knopf" href="#reservieren">Mittags reservieren</a>
         </div>
       </article>
     </div>

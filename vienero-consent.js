@@ -78,10 +78,10 @@
     css.textContent =
       '#vnConsent{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:560px;margin:0 auto;' +
       'background:#2F3133;color:#F8F5EE;border-radius:14px;padding:16px 18px;box-shadow:0 8px 30px rgba(0,0,0,.25);' +
-      'font:14px/1.5 Inter,system-ui,sans-serif}' +
+      'font:14px/1.5 Jost,system-ui,sans-serif}' +
       '#vnConsent p{margin:0 0 12px}#vnConsent a{color:#C8A76A}' +
       '#vnConsent .r{display:flex;gap:10px;flex-wrap:wrap;align-items:center}' +
-      '#vnConsent button{flex:1 1 120px;border:0;border-radius:999px;padding:10px 16px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}' +
+      '#vnConsent button{flex:1 1 120px;border:0;border-radius:999px;padding:10px 16px;font:600 14px Jost,system-ui,sans-serif;cursor:pointer}' +
       '#vnConsent .y{background:#C8A76A;color:#2F3133}#vnConsent .n{background:transparent;color:#F8F5EE;border:1px solid #AEB2A0}';
     document.head.appendChild(css);
     var d = document.createElement('div');
@@ -134,12 +134,12 @@
     css.textContent =
       '#vnLeiste{position:fixed;left:0;right:0;bottom:0;z-index:9000;background:rgba(47,49,51,.97);color:#F8F5EE;' +
       'padding:8px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(0,0,0,.18);' +
-      'font:12px/1.4 Inter,system-ui,sans-serif;transform:translateY(110%);transition:transform .35s ease}' +
+      'font:12px/1.4 Jost,system-ui,sans-serif;transform:translateY(110%);transition:transform .35s ease}' +
       '#vnLeiste.zeigen{transform:none}' +
       '#vnLeiste .i{text-align:center;color:#C8A76A;font-size:11.5px;letter-spacing:.3px;margin-bottom:7px}' +
       '#vnLeiste .r{display:flex;gap:8px;max-width:520px;margin:0 auto}' +
       '#vnLeiste a{flex:1;display:block;text-align:center;text-decoration:none;border-radius:999px;padding:12px 10px;' +
-      'font:600 13px Inter,system-ui,sans-serif;letter-spacing:.4px}' +
+      'font:600 13px Jost,system-ui,sans-serif;letter-spacing:.4px}' +
       '#vnLeiste .y{background:#C8A76A;color:#2F3133;flex:1.6}' +
       '#vnLeiste .n{border:1px solid #AEB2A0;color:#F8F5EE}' +
       'body.vnPlatz{padding-bottom:96px}' +
@@ -234,8 +234,8 @@
         if (box.querySelector('.vn-ap-merk')) return;
         var m = document.createElement('p');
         m.className = 'vn-ap-merk';
-        m.innerHTML = T.merk + ' <button type="button" style="margin-left:4px;background:#C8A76A;color:#2F3133;border:0;border-radius:999px;padding:4px 10px;font:600 12px Inter,system-ui,sans-serif;cursor:pointer">' + T.kopie + '</button>';
-        m.style.cssText = 'margin:0 0 14px;padding:10px 12px;border-radius:10px;background:#2F3133;color:#F8F5EE;font:13px/1.5 Inter,system-ui,sans-serif';
+        m.innerHTML = T.merk + ' <button type="button" style="margin-left:4px;background:#C8A76A;color:#2F3133;border:0;border-radius:999px;padding:4px 10px;font:600 12px Jost,system-ui,sans-serif;cursor:pointer">' + T.kopie + '</button>';
+        m.style.cssText = 'margin:0 0 14px;padding:10px 12px;border-radius:10px;background:#2F3133;color:#F8F5EE;font:13px/1.5 Jost,system-ui,sans-serif';
         m.querySelector('button').addEventListener('click', function () { kopieren(this); });
         box.insertBefore(m, box.firstChild);
       })();
@@ -258,19 +258,19 @@
       css.textContent =
         '#vnAp{position:fixed;inset:0;z-index:9500;background:rgba(30,31,33,.55);display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;transition:opacity .25s}' +
         '#vnAp.da{opacity:1}' +
-        '#vnAp .k{position:relative;max-width:400px;width:100%;background:#F8F5EE;color:#2F3133;border-radius:20px;padding:30px 26px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.28);font:15px/1.55 Inter,system-ui,sans-serif}' +
-        '#vnAp .kk{font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:2.4px;text-transform:uppercase;color:#8E7134;margin:0 0 12px}' +
+        '#vnAp .k{position:relative;max-width:400px;width:100%;background:#F8F5EE;color:#2F3133;border-radius:20px;padding:30px 26px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.28);font:15px/1.55 Jost,system-ui,sans-serif}' +
+        '#vnAp .kk{font:600 11px/1 Jost,system-ui,sans-serif;letter-spacing:2.4px;text-transform:uppercase;color:#8E7134;margin:0 0 12px}' +
         '#vnAp h2{font:400 26px/1.2 Fraunces,Georgia,serif;margin:0 0 12px}' +
         '#vnAp p{margin:0 0 12px}' +
         '#vnAp b{font-weight:700;letter-spacing:1px;color:#8E7134}' +
         '#vnAp .kl{font-size:11.5px;color:rgba(47,49,51,.6);margin:0 0 14px}' +
         '#vnAp .code{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1.5px dashed #C8A76A;border-radius:12px;padding:8px 8px 8px 16px;margin:0 0 10px;background:#fff}' +
-        '#vnAp .code span{font:700 18px/1 Inter,system-ui,sans-serif;letter-spacing:3px;color:#8E7134}' +
-        '#vnAp .code button{background:#2F3133;color:#F8F5EE;border:0;border-radius:999px;padding:9px 14px;font:600 12.5px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}' +
+        '#vnAp .code span{font:700 18px/1 Jost,system-ui,sans-serif;letter-spacing:3px;color:#8E7134}' +
+        '#vnAp .code button{background:#2F3133;color:#F8F5EE;border:0;border-radius:999px;padding:9px 14px;font:600 12.5px Jost,system-ui,sans-serif;cursor:pointer;white-space:nowrap}' +
         '#vnAp .uhr{font-size:11.5px;color:rgba(47,49,51,.6);margin:0 0 6px}' +
         '#vnAp .balken{height:3px;background:#EFE8DA;border-radius:3px;overflow:hidden;margin:0 0 16px}' +
         '#vnAp .balken i{display:block;height:100%;width:100%;background:#C8A76A;transform-origin:left;transition:transform 1s linear}' +
-        '#vnAp a,#vnAp button.n{display:block;width:100%;box-sizing:border-box;border-radius:999px;padding:14px;font:600 14px Inter,system-ui,sans-serif;letter-spacing:.4px;text-decoration:none;cursor:pointer}' +
+        '#vnAp a,#vnAp button.n{display:block;width:100%;box-sizing:border-box;border-radius:999px;padding:14px;font:600 14px Jost,system-ui,sans-serif;letter-spacing:.4px;text-decoration:none;cursor:pointer}' +
         '#vnAp a{background:#C8A76A;color:#2F3133;border:0;margin-bottom:8px;outline:none}' +
         '#vnAp a:focus-visible{box-shadow:0 0 0 3px #2F3133}' +
         '#vnAp button.n{background:none;border:0;color:rgba(47,49,51,.65);padding:8px}' +
