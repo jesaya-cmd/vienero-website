@@ -33,7 +33,7 @@
       '#vnAbend li button{border:0;background:none;color:rgba(47,49,51,.45);font:400 13px Jost,sans-serif;cursor:pointer;padding:0 0 0 6px}' +
       '#vnAbend .summe{display:flex;justify-content:space-between;border-top:1px solid rgba(142,113,52,.35);padding-top:10px;margin:6px 0 4px;font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}' +
       '#vnAbend .hinw{font:italic 300 14px/1.45 Fraunces,Georgia,serif;color:rgba(47,49,51,.6);margin:4px 0 20px;text-align:left}' +
-      '#vnAbend a.j{display:inline-block;padding:14px 32px;border-radius:999px;background:#C8A76A;color:#2F3133;text-decoration:none;font:500 11.5px Jost,sans-serif;letter-spacing:2px;text-transform:uppercase}' +
+      '#vnAbend a.j{display:inline-block;padding:14px 32px;border-radius:0;background:#C8A76A;color:#2F3133;text-decoration:none;font:500 11.5px Jost,sans-serif;letter-spacing:2px;text-transform:uppercase}' +
       '#vnAbend button.zu{display:block;margin:14px auto 0;border:0;background:none;cursor:pointer;font:500 10.5px Jost,sans-serif;letter-spacing:2px;text-transform:uppercase;color:rgba(47,49,51,.6)}';
     document.head.appendChild(css);
 

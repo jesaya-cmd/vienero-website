@@ -123,7 +123,7 @@
 <script src="vienero-consent.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,300;1,9..144,400;1,9..144,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
     --creme:#F7F3EC; --papier:#EFE9DF; --tinte:#23251F; --gruen:#26342B; --gold:#B8955A;
@@ -284,7 +284,7 @@
     .vbuehne .vhinter video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(28px) brightness(.55) saturate(1.1)}
     .vbuehne .vtext{position:relative;z-index:2;background:rgba(16,13,10,.42);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
     .vbuehne .vfilm{position:relative;z-index:1;width:100%;aspect-ratio:auto;display:flex;justify-content:center}
-    .vbuehne .vfilm video,.vbuehne .vfilm img{position:relative;inset:auto;height:100%;width:auto;aspect-ratio:9/16;max-width:100%;object-fit:cover;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+    .vbuehne .vfilm video,.vbuehne .vfilm img{position:relative;inset:auto;height:100%;width:auto;aspect-ratio:9/16;max-width:100%;object-fit:cover;box-shadow:none}
     .vbuehne .vfilm img{position:absolute;left:50%;transform:translateX(-50%)}
     .vbuehne .vlogo{width:max(360px,36%)}
   }
@@ -295,6 +295,36 @@
   .vbuehne .vthemen a:hover{border-color:rgba(255,255,255,.6)}
   .vbuehne .vthemen.nur-handy{display:none}
   @media (max-width:860px){ .vbuehne .vlogo .vthemen{display:none} .vbuehne .vthemen.nur-handy{display:flex;justify-content:center;margin-top:22px;font-size:10.5px;gap:8px;letter-spacing:.18em} }
+
+  /* Echtes Logo statt Schrift: Kopfzeile und Fuss */
+  .kopf .marke .wort img{display:block;height:24px;width:auto}
+  @media (max-width:760px){ .kopf .marke .wort img{height:18px} }
+  .fuss .marke img{display:block;height:30px;width:auto}
+
+
+  /* Momente: Gefuehl statt Raster, grosse Bilder mit kurzen Zeilen, keine Rundungen */
+  .eindruecke{padding:clamp(70px,9vw,130px) clamp(16px,4vw,48px) clamp(80px,10vw,140px)}
+  .eindruecke .gefuehl{font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(32px,4.6vw,60px);line-height:1.12;text-align:center;margin:0 auto clamp(46px,6vw,80px);color:var(--tinte);letter-spacing:0;text-transform:none}
+  .eindruecke .momente{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(14px,2vw,28px) clamp(14px,2vw,28px);align-items:start}
+  .eindruecke figure{margin:0}
+  .eindruecke figure img{display:block;width:100%;height:100%;object-fit:cover}
+  .eindruecke figcaption{font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(16px,1.5vw,19px);line-height:1.4;color:var(--leise);margin-top:12px}
+  .eindruecke .m-breit{grid-column:1 / -1}.eindruecke .m-breit img{aspect-ratio:21/9}
+  .eindruecke .m-hoch{grid-column:span 6}.eindruecke .m-hoch img{aspect-ratio:4/5}
+  .eindruecke .m-tief{margin-top:clamp(40px,8vw,120px)}
+  .eindruecke .m-quer{grid-column:span 6}.eindruecke .m-quer img{aspect-ratio:1/1}
+  .eindruecke .m-quer:nth-of-type(5){margin-top:clamp(30px,6vw,90px)}
+  .eindruecke .momente-mehr{text-align:center;margin-top:clamp(40px,5vw,64px)}
+  .eindruecke .momente-mehr a{font-family:var(--sans);font-weight:500;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--tinte);text-decoration:none;border-bottom:1px solid var(--tinte);padding-bottom:3px}
+  @media (max-width:760px){ .eindruecke .m-breit img{aspect-ratio:4/3} .eindruecke .m-hoch,.eindruecke .m-quer{grid-column:1 / -1} .eindruecke .m-tief,.eindruecke .m-quer:nth-of-type(5){margin-top:0} .eindruecke .m-hoch img{aspect-ratio:4/5} }
+
+  /* Programm direkt unter dem Video: eine Reihe Anlaesse, am Handy seitlich wischen */
+  .programm .saison-reihe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:1240px}
+  .programm .karte .bild{aspect-ratio:4/3}.programm .karte .bild img{width:100%;height:100%;object-fit:cover}.programm .karte .bild.poster img{object-fit:contain}
+  .programm .karte h3{hyphens:auto;-webkit-hyphens:auto}
+  @media (min-width:761px) and (max-width:1100px){ .programm .saison-reihe{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:760px){ .programm .saison-reihe{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:6px;margin:0 -16px;padding-left:16px;padding-right:16px} .programm .karte{flex:0 0 82%;scroll-snap-align:start} }
+  .programm .karte h3{font-size:clamp(22px,2.1vw,28px)}
 </style>
 <style>
   .besuch{padding:clamp(80px,10vw,130px) clamp(16px,4vw,48px);background:var(--creme)}
@@ -338,7 +368,7 @@
   .menu-intro{color:var(--leise);max-width:56ch;margin:18px auto 0}
   .menu-reihe{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.4vw,32px);max-width:980px;margin:0 auto}
   .menu-karte{display:block;text-decoration:none;color:var(--tinte)}
-  .menu-karte img{aspect-ratio:3/4;height:auto;box-shadow:0 18px 40px -24px rgba(35,37,31,.45);transition:transform .5s}
+  .menu-karte img{aspect-ratio:3/4;height:auto;box-shadow:none;transition:transform .5s}
   .menu-karte:hover img{transform:translateY(-4px)}
   .menu-karte .label{display:block;margin-top:14px}
   .menu-links{margin-top:34px;line-height:2}
@@ -357,7 +387,7 @@
 <body>
 
 <header class="kopf" id="kopf">
-  <a class="marke" href="/"><span class="wort">VIENERO</span><span class="slogan">Der mediterrane Wiener</span></a>
+  <a class="marke" href="/" aria-label="VIENERO Startseite"><span class="wort"><img src="VIENERO-Logo-transparent.png" width="811" height="219" alt="VIENERO"></span><span class="slogan">Der mediterrane Wiener</span></a>
   <nav aria-label="Hauptnavigation">
     <a class="label nur-breit" href="menu.html">Menu</a>
     <a class="label nur-breit" href="VIENERO-Weinkarte.pdf">Wein</a>
@@ -400,6 +430,51 @@
     <div class="vfilm">
       <img src="VIENERO-Video-Abend-Poster.jpg" alt="Der Speisesaal des VIENERO mit Kristallluster, weiß gedeckten Tischen und Gerichten.">
       <video autoplay muted loop playsinline preload="auto" poster="VIENERO-Video-Abend-Poster.jpg" aria-hidden="true"><source src="VIENERO-Video-Abend.mp4" type="video/mp4"></video>
+    </div>
+  </section>
+
+  <section class="saison programm" id="saison-bereich" aria-labelledby="saison-titel">
+    <div class="saison-kopf">
+      <p class="label">Programm</p>
+      <h2 id="saison-titel">Gerade und bald bei uns</h2>
+    </div>
+    <div class="saison-reihe">
+            <article class="karte" data-bis="2027-01-01">
+        <div class="bild poster"><img src="VIENERO-Monatsspecial.webp" alt="Das Monatsspecial des VIENERO im Dezember 2026." loading="lazy"></div>
+        <div class="text">
+          <p class="label zeit">Bis Ende Dezember</p>
+          <h3>Monatsspecial</h3>
+          <p>Kalbsrahmgulasch mit Gnocchi in Salbeibutter, Oktopus und Kabeljau vom Grill, Kürbis Erdäpfel Cremesuppe und ein ofenwarmer Wiener Apfelstrudel. Bis Ende Dezember.</p>
+          <a class="knopf" href="monatsspecial-wien.html">Mehr Details</a>
+        </div>
+      </article>
+      <article class="karte" data-bis="2027-01-22">
+        <div class="bild"><img src="VIENERO-Foto-Filet.webp" alt="Rinderfilet im VIENERO, ein Dinner vor dem Ball." loading="lazy"></div>
+        <div class="text">
+          <p class="label zeit">21. Jänner 2027</p>
+          <h3>Dinner vor dem Philharmonikerball</h3>
+          <p>Frühe Tische ab 18 Uhr, damit ihr in Ruhe esst und rechtzeitig im Ballsaal seid.</p>
+          <a class="knopf" href="reservierung.html">Frühen Tisch reservieren</a>
+        </div>
+      </article>
+      <article class="karte" data-bis="2027-02-05">
+        <div class="bild"><img src="VIENERO-Champagner.webp" alt="Champagner an der Bar im VIENERO." loading="lazy"></div>
+        <div class="text">
+          <p class="label zeit">4. Februar 2027</p>
+          <h3>Dinner vor dem Opernball</h3>
+          <p>Frühe Tische ab 18 Uhr, damit ihr entspannt esst und pünktlich zur Eröffnung in der Oper seid.</p>
+          <a class="knopf" href="reservierung.html">Frühen Tisch reservieren</a>
+        </div>
+      </article>
+      <article class="karte" data-bis="2027-02-15">
+        <div class="bild"><img src="VIENERO-Foto-Souffle2.webp" alt="Schoko Soufflé im VIENERO." loading="lazy"></div>
+        <div class="text">
+          <p class="label zeit">14. Februar 2027</p>
+          <h3>Valentinstag</h3>
+          <p>Ein eigenes Menu von unserem Küchenchef für zwei. Die Details folgen im Jänner.</p>
+          <a class="knopf" href="freunde.html">Als Erste erfahren</a>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -468,32 +543,7 @@
     <p class="menu-links"><a href="menu.html">Alle Gerichte mit Preisen</a> · <a href="en.html#menu">Menu in English</a><br>Als PDF: <a href="VIENERO-Speisekarte.pdf">Speisekarte</a> · <a href="VIENERO-Drinks.pdf">Drinks</a> · <a href="VIENERO-Weinkarte.pdf">Weinkarte</a> · <a href="VIENERO-Menu-English.pdf">English menu</a></p>
     <p class="menu-hinweis">Gedeck 3,90 € pro Person. Angaben zu Zutaten, die Allergien oder Unverträglichkeiten auslösen können, erhalten Sie bei unserem Serviceteam.</p>
   </section>
-  <section class="saison" id="saison-bereich" aria-labelledby="saison-titel">
-    <div class="saison-kopf">
-      <p class="label">Das Beste aus Küche und Saison</p>
-      <h2 id="saison-titel">Gerade bei uns</h2>
-    </div>
-    <div class="saison-reihe">
-      <article class="karte" data-bis="2027-01-01">
-        <div class="bild poster"><img src="VIENERO-Monatsspecial.webp" alt="Das Monatsspecial des VIENERO im Dezember 2026." loading="lazy"></div>
-        <div class="text">
-          <p class="label zeit">Bis Ende Dezember</p>
-          <h3>Monatsspecial</h3>
-          <p>Kalbsrahmgulasch mit Gnocchi in Salbeibutter, Oktopus und Kabeljau vom Grill, Kürbis Erdäpfel Cremesuppe und ein ofenwarmer Wiener Apfelstrudel. Bis Ende Dezember.</p>
-          <a class="knopf" href="monatsspecial-wien.html">Mehr Details</a>
-        </div>
-      </article>
-      <article class="karte" data-bis="2027-01-01">
-        <div class="bild"><img src="VIENERO-Aperitif.webp" alt="Champagner im Kübel und Gläser für den Silvesterabend im VIENERO." loading="lazy"></div>
-        <div class="text">
-          <p class="label zeit">31. Dezember 2026 · ausgebucht</p>
-          <h3>Silvester mit DJ</h3>
-          <p>Unser Silvesterabend ist ausgebucht, danke für das große Interesse! Mittags am 31. Dezember sind wir ab 12 Uhr ganz normal für dich da.</p>
-          <a class="knopf" href="#reservieren">Mittags reservieren</a>
-        </div>
-      </article>
-    </div>
-  </section>
+
 
   <section class="haus" aria-label="Feiern im VIENERO">
     <img src="VIENERO-Hinterer-Raum-Galerie.webp" alt="Der hintere Speisesaal des VIENERO mit Ziegelwand, Kristallluster und weiß gedeckten Tischen." loading="lazy">
@@ -507,17 +557,15 @@
   </section>
 
   <section class="eindruecke" id="eindruecke" aria-labelledby="eindruecke-titel">
-    <div class="saison-kopf"><p class="label">Eindrücke</p><h2 id="eindruecke-titel">Ein Abend im VIENERO</h2></div>
-    <div class="eindruecke-gitter">
-      <a href="VIENERO-Abend.webp" target="_blank" rel="noopener"><img src="VIENERO-Abend-klein.webp" alt="Voller Gastgarten am Abend, Blick in die Bar" loading="lazy"></a>
-      <a href="VIENERO-Tatar.webp" target="_blank" rel="noopener"><img src="VIENERO-Tatar-klein.webp" alt="VIENERO Beef Tatar mit Kapern, Eigelbcreme und geröstetem Sauerteigbrot" loading="lazy"></a>
-      <a href="VIENERO-Champagner.webp" target="_blank" rel="noopener"><img src="VIENERO-Champagner-klein.webp" alt="Champagner an der Bar" loading="lazy"></a>
-      <a href="VIENERO-Risotto.webp" target="_blank" rel="noopener"><img src="VIENERO-Risotto-klein.webp" alt="Wild Mushroom Risotto mit gegrillten Wildpilzen und frischen Kräutern" loading="lazy"></a>
-      <a href="VIENERO-Fassade.webp" target="_blank" rel="noopener"><img src="VIENERO-Fassade-klein.webp" alt="Die Fassade am Dr.-Karl-Lueger-Platz, kurz vor dem Abendservice" loading="lazy"></a>
-      <a href="VIENERO-Souffle.webp" target="_blank" rel="noopener"><img src="VIENERO-Souffle-klein.webp" alt="Schoko Soufflé mit Staubzucker" loading="lazy"></a>
-      <a href="VIENERO-Lamm.webp" target="_blank" rel="noopener"><img src="VIENERO-Lamm-klein.webp" alt="Lammfilet und Datteln mit Rosmarin" loading="lazy"></a>
-      <a href="VIENERO-Cremebrulee.webp" target="_blank" rel="noopener"><img src="VIENERO-Cremebrulee-klein.webp" alt="Crème brûlée mit frischen Beeren" loading="lazy"></a>
+    <h2 id="eindruecke-titel" class="gefuehl">Es ist nicht nur Essen.<br>Es ist ein Gefühl.</h2>
+    <div class="momente">
+      <figure class="m-breit"><img src="VIENERO-Abend.webp" alt="Voller Gastgarten am Abend vor dem VIENERO" loading="lazy"><figcaption>Wenn draußen jeder Tisch besetzt ist und keiner nach Hause will.</figcaption></figure>
+      <figure class="m-hoch"><img src="VIENERO-Foto-Tartufo.webp" alt="Pasta al Tartufo mit schwarzem Trüffel" loading="lazy"><figcaption>Trüffel, frisch über die Pasta gehobelt.</figcaption></figure>
+      <figure class="m-hoch m-tief"><img src="VIENERO-Champagner-klein.webp" alt="Champagner an der Bar" loading="lazy"><figcaption>Und dann doch noch ein Glas.</figcaption></figure>
+      <figure class="m-quer"><img src="VIENERO-Foto-Schnitzel.webp" alt="Wiener Schnitzel vom Kalb mit Zitrone" loading="lazy"><figcaption>Goldbraun, so wie es in Wien sein soll.</figcaption></figure>
+      <figure class="m-quer"><img src="VIENERO-Foto-Tiramisu.webp" alt="Tiramisu" loading="lazy"><figcaption>Der Löffel, um den sich alle streiten.</figcaption></figure>
     </div>
+    <p class="momente-mehr"><a href="https://www.instagram.com/vienero.vienna" target="_blank" rel="noopener">Mehr Momente auf Instagram</a></p>
   </section>
 
   <section class="besuch" id="besuch" aria-label="Öffnungszeiten, Kontakt und Anfahrt">
@@ -564,7 +612,7 @@
 <footer class="fuss">
   <div class="fuss-raster">
     <div>
-      <p class="marke">VIENERO</p>
+      <p class="marke"><img src="VIENERO-Logo-Weiss.png" width="811" height="219" alt="VIENERO"></p>
       <p>Der mediterrane Wiener<br>Restaurant und Bar<br>früher Le Pic</p>
     </div>
     <div>
