@@ -143,9 +143,13 @@
       '#vnLeiste .y{background:#C8A76A;color:#2F3133;flex:1.6}' +
       '#vnLeiste .n{border:1px solid #AEB2A0;color:#F8F5EE}' +
       'body.vnPlatz{padding-bottom:96px}' +
-      '@media (min-width:761px){#vnLeiste{left:auto;right:22px;bottom:22px;border-radius:18px;padding:14px 16px;max-width:380px}' +
-      '#vnLeiste a{padding:14px 12px;font-size:14px}' +
-      '#vnLeiste .r{gap:8px}body.vnPlatz{padding-bottom:0}}';
+      /* Computer: schmale Karte rechts unten im freien Rand, damit sie keine Inhalte (z. B. Preise im Menu) verdeckt.
+         Zwischen 761 und 1199 Pixel ist der Rand zu schmal, dort bleibt die Leiste wie am Handy unten. */
+      '@media (min-width:1200px){#vnLeiste{left:auto;right:18px;bottom:18px;border-radius:14px;padding:12px;width:214px}' +
+      '#vnLeiste .i{font-size:10.5px;margin-bottom:8px}' +
+      '#vnLeiste .r{flex-direction:column;gap:6px}' +
+      '#vnLeiste a{padding:11px 10px;font-size:13px;white-space:nowrap}' +
+      'body.vnPlatz{padding-bottom:0}}';
     document.head.appendChild(css);
     var anker = document.getElementById('reservieren') || document.getElementById('reserve');
     var ziel = anker ? '#' + anker.id : (lg === 'en' ? 'book-a-table.html' : 'reservierung.html') + (vorwahl ? '?tag=' + vorwahl : '');
