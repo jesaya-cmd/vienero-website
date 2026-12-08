@@ -123,7 +123,7 @@
 <script src="vienero-consent.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,300;1,9..144,400;1,9..144,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,300;1,9..144,400;1,9..144,500;1,9..144,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
     --creme:#F7F3EC; --papier:#EFE9DF; --tinte:#23251F; --gruen:#26342B; --gold:#B8955A;
@@ -325,6 +325,13 @@
   @media (min-width:761px) and (max-width:1100px){ .programm .saison-reihe{grid-template-columns:repeat(2,minmax(0,1fr))} }
   @media (max-width:760px){ .programm .saison-reihe{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:6px;margin:0 -16px;padding-left:16px;padding-right:16px} .programm .karte{flex:0 0 82%;scroll-snap-align:start} }
   .programm .karte h3{font-size:clamp(22px,2.1vw,28px)}
+  .karte h3{font-weight:600}
+  @media (min-width:761px){
+    .programm .karte{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0}
+    .programm .karte .text{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;justify-items:center;align-items:start}
+    .programm .karte .text p{flex:none}
+    .programm .karte .text .knopf{align-self:start}
+  }
 .ueber-faq{margin:46px 0 10px}.ueber-faq-titel{font-family:var(--sans);font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;text-align:center;color:var(--tinte);margin-bottom:14px}.ueber .faq details{border-bottom:1px solid rgba(184,149,90,.35);padding:16px 0}.ueber .faq summary{position:relative;padding-right:30px;cursor:pointer;font-family:var(--sans);font-weight:500;font-size:16px;color:var(--tinte);list-style:none}.ueber .faq summary::-webkit-details-marker{display:none}.ueber .faq summary:after{content:"+";position:absolute;right:4px;top:0;color:var(--gold)}.ueber .faq details[open] summary:after{content:"\2013"}.ueber .faq details p{margin:10px 0 0}
 </style>
 <style>
