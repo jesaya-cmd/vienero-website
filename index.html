@@ -333,6 +333,30 @@
     .programm .karte .text .knopf{align-self:start}
   }
 .ueber-faq{margin:46px 0 10px}.ueber-faq-titel{font-family:var(--sans);font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;text-align:center;color:var(--tinte);margin-bottom:14px}.ueber .faq details{border-bottom:1px solid rgba(184,149,90,.35);padding:16px 0}.ueber .faq summary{position:relative;padding-right:30px;cursor:pointer;font-family:var(--sans);font-weight:500;font-size:16px;color:var(--tinte);list-style:none}.ueber .faq summary::-webkit-details-marker{display:none}.ueber .faq summary:after{content:"+";position:absolute;right:4px;top:0;color:var(--gold)}.ueber .faq details[open] summary:after{content:"\2013"}.ueber .faq details p{margin:10px 0 0}
+
+  /* Programm als Feed */
+  .programm .saison-reihe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;max-width:1240px;margin:0 auto;overflow:visible;padding:0;scroll-snap-type:none}
+  .programm .karte{display:block;background:none;grid-row:auto;grid-template-rows:none;flex:none}
+  .programm .kachel{display:block;color:inherit;text-decoration:none}
+  .programm .karte .bild{aspect-ratio:1/1;overflow:hidden;background:#2a231d}
+  .programm .karte .bild img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s ease}
+  .programm .karte .bild.rechts img{object-position:72% 50%}
+  .programm .kachel:hover .bild img{transform:scale(1.04)}
+  .programm .karte .text{display:block!important;padding:16px 6px 26px;text-align:left}
+  .programm .karte .text>*{text-align:left;margin-left:0;margin-right:0;justify-self:start;align-self:flex-start}
+  main .programm .karte .zeit{font-size:15px;margin:0;color:var(--gold)}
+  .programm .karte h3{font-size:clamp(19px,1.6vw,23px);font-weight:600;line-height:1.2;margin:4px 0 8px}
+  .programm .karte .kurz{font-size:14.5px;line-height:1.55;margin:0 0 12px;color:var(--leise);max-width:none;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .programm .karte .mehr{display:inline;font-size:11px;letter-spacing:.2em;line-height:1.8;text-transform:uppercase;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+  @media (max-width:1100px){ .programm .saison-reihe{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:760px){
+    .programm .saison-reihe{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;margin:0 -16px}
+    .programm .karte .text{padding:10px 12px 20px}
+    .programm .karte h3{font-size:17px;margin:2px 0 6px}
+    main .programm .karte .zeit{font-size:13.5px}
+    .programm .karte .kurz{display:none}
+    .programm .karte .mehr{font-size:10px;letter-spacing:.16em}
+  }
 </style>
 <style>
   .besuch{padding:clamp(80px,10vw,130px) clamp(16px,4vw,48px);background:var(--creme)}
@@ -520,41 +544,49 @@
       <h2 id="saison-titel">Gerade und bald bei uns</h2>
     </div>
     <div class="saison-reihe">
-            <article class="karte" data-bis="2027-01-01">
-        <div class="bild poster"><img src="VIENERO-Monatsspecial.webp" alt="Das Monatsspecial des VIENERO im Dezember 2026." loading="lazy"></div>
-        <div class="text">
-          <p class="label zeit">Bis Ende Dezember</p>
-          <h3>Monatsspecial</h3>
-          <p>Kalbsrahmgulasch mit Gnocchi in Salbeibutter, Oktopus und Kabeljau vom Grill, Kürbis Erdäpfel Cremesuppe und ein ofenwarmer Wiener Apfelstrudel. Bis Ende Dezember.</p>
-          <a class="knopf" href="monatsspecial-wien.html">Mehr Details</a>
-        </div>
+      <article class="karte" data-bis="2027-01-01">
+        <a class="kachel" href="monatsspecial-wien.html">
+          <div class="bild rechts"><img src="VIENERO-Kueche-Koch.webp" alt="Ein Koch des VIENERO richtet am Pass das Monatsspecial an." loading="lazy"></div>
+          <div class="text">
+            <p class="label zeit">Bis Ende Dezember</p>
+            <h3>Monatsspecial</h3>
+            <p class="kurz">Kalbsrahmgulasch mit Gnocchi in Salbeibutter, Oktopus und Kabeljau vom Grill, Kürbis Erdäpfel Cremesuppe und ein ofenwarmer Wiener Apfelstrudel. Bis Ende Dezember.</p>
+            <span class="mehr">Mehr Details</span>
+          </div>
+        </a>
       </article>
       <article class="karte" data-bis="2027-01-22">
-        <div class="bild"><img src="VIENERO-Foto-Filet.webp" alt="Rinderfilet im VIENERO, ein Dinner vor dem Ball." loading="lazy"></div>
-        <div class="text">
-          <p class="label zeit">21. Jänner 2027</p>
-          <h3>Dinner vor dem Philharmonikerball</h3>
-          <p>Frühe Tische ab 18 Uhr, damit ihr in Ruhe esst und rechtzeitig im Ballsaal seid.</p>
-          <a class="knopf" href="reservierung.html">Frühen Tisch reservieren</a>
-        </div>
+        <a class="kachel" href="reservierung.html">
+          <div class="bild"><img src="VIENERO-Foto-Filet.webp" alt="Rinderfilet im VIENERO, ein Dinner vor dem Ball." loading="lazy"></div>
+          <div class="text">
+            <p class="label zeit">21. Jänner 2027</p>
+            <h3>Dinner vor dem Philharmonikerball</h3>
+            <p class="kurz">Frühe Tische ab 18 Uhr, damit ihr in Ruhe esst und rechtzeitig im Ballsaal seid.</p>
+            <span class="mehr">Frühen Tisch reservieren</span>
+          </div>
+        </a>
       </article>
       <article class="karte" data-bis="2027-02-05">
-        <div class="bild"><img src="VIENERO-Champagner.webp" alt="Champagner an der Bar im VIENERO." loading="lazy"></div>
-        <div class="text">
-          <p class="label zeit">4. Februar 2027</p>
-          <h3>Dinner vor dem Opernball</h3>
-          <p>Frühe Tische ab 18 Uhr, damit ihr entspannt esst und pünktlich zur Eröffnung in der Oper seid.</p>
-          <a class="knopf" href="reservierung.html">Frühen Tisch reservieren</a>
-        </div>
+        <a class="kachel" href="reservierung.html">
+          <div class="bild"><img src="VIENERO-Champagner.webp" alt="Champagner an der Bar im VIENERO." loading="lazy"></div>
+          <div class="text">
+            <p class="label zeit">4. Februar 2027</p>
+            <h3>Dinner vor dem Opernball</h3>
+            <p class="kurz">Frühe Tische ab 18 Uhr, damit ihr entspannt esst und pünktlich zur Eröffnung in der Oper seid.</p>
+            <span class="mehr">Frühen Tisch reservieren</span>
+          </div>
+        </a>
       </article>
       <article class="karte" data-bis="2027-02-15">
-        <div class="bild"><img src="VIENERO-Foto-Souffle2.webp" alt="Schoko Soufflé im VIENERO." loading="lazy"></div>
-        <div class="text">
-          <p class="label zeit">14. Februar 2027</p>
-          <h3>Valentinstag</h3>
-          <p>Ein eigenes Menu von unserem Küchenchef für zwei. Die Details folgen im Jänner.</p>
-          <a class="knopf" href="freunde.html">Als Erste erfahren</a>
-        </div>
+        <a class="kachel" href="freunde.html">
+          <div class="bild"><img src="VIENERO-Foto-Souffle2.webp" alt="Schoko Soufflé im VIENERO." loading="lazy"></div>
+          <div class="text">
+            <p class="label zeit">14. Februar 2027</p>
+            <h3>Valentinstag</h3>
+            <p class="kurz">Ein eigenes Menu von unserem Küchenchef für zwei. Die Details folgen im Jänner.</p>
+            <span class="mehr">Als Erste erfahren</span>
+          </div>
+        </a>
       </article>
     </div>
   </section>
@@ -724,7 +756,7 @@
 <script>
   (function(){var vs=document.querySelectorAll('.vbuehne video'); if(!vs.length)return;
     var still=(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||(navigator.connection&&navigator.connection.saveData);
-    vs.forEach(function(v){ if(still){v.remove();return;} var p=v.play&&v.play(); if(p&&p.catch)p.catch(function(){}); });})();
+    var los=function(){vs.forEach(function(v){ if(!v.isConnected||!v.paused)return; v.muted=true; v.setAttribute('muted',''); var p=v.play&&v.play(); if(p&&p.catch)p.catch(function(){}); });}; vs.forEach(function(v){ if(still){v.remove();return;} v.muted=true; v.addEventListener('canplay',los); }); los(); ['touchend','click','scroll'].forEach(function(e){addEventListener(e,los,{passive:true});}); document.addEventListener('visibilitychange',function(){if(!document.hidden)los();});})();
 </script>
 <script>
   (function(){var d=new Date(),t=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
