@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="x-default" href="https://vienero.at/">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
-<meta property="og:title" content="VIENERO. Der mediterrane Wiener.">
+<meta property="og:title" content="VIENERO. Der Wiener. Mediterran.">
 <meta property="og:description" content="Wiener-mediterranes Restaurant und Bar am Dr.-Karl-Lueger-Platz 3 in 1010 Wien. Täglich geöffnet, Tisch online reservieren.">
 <meta property="og:url" content="https://vienero.at/">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -116,19 +116,19 @@
     "url": "https://www.falstaff.com/de/news/die-besten-restaurants-mit-trueffel-gerichten-in-wien-2"
   }
 }</script>
-<meta name="twitter:title" content="VIENERO. Der mediterrane Wiener.">
+<meta name="twitter:title" content="VIENERO. Der Wiener. Mediterran.">
 <meta name="twitter:description" content="Wiener-mediterranes Restaurant und Bar am Dr.-Karl-Lueger-Platz 3 in 1010 Wien. Täglich geöffnet, Tisch online reservieren.">
 
 <script src="vienero-buchen.js" defer></script>
 <script src="vienero-consent.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,300;1,9..144,400;1,9..144,500;1,9..144,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
     --creme:#F7F3EC; --papier:#EFE9DF; --tinte:#23251F; --gruen:#26342B; --gold:#B8955A;
     --leise:rgba(35,37,31,.66);
-    --serif:'Fraunces',Georgia,serif; --sans:'Jost','Helvetica Neue',Arial,sans-serif;
+    --serif:'Bodoni Moda',Georgia,serif; --sans:'Libre Franklin','Helvetica Neue',Arial,sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -219,7 +219,7 @@
   /* Haus */
   .haus{position:relative;min-height:88vh;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
   .haus img{position:absolute;inset:0}
-  .haus::after{content:"";position:absolute;inset:0;background:rgba(18,16,12,.5)}
+  .haus::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(18,16,12,.72) 0%,rgba(18,16,12,.5) 70%)}
   .haus .inhalt{position:relative;z-index:2;padding:80px 16px;max-width:720px}
   .haus h2{font-family:var(--serif);font-weight:300;font-size:clamp(32px,4.6vw,56px);line-height:1.12;margin:16px 0 22px}
   .haus p{color:rgba(255,255,255,.85);margin-bottom:34px}
@@ -390,6 +390,15 @@
   .haus-link a{color:#fff}
   @media (max-width:860px){ .menu-reihe{grid-template-columns:repeat(3,1fr);gap:10px} .eindruecke-gitter{grid-template-columns:repeat(2,1fr)} }
   @media (prefers-reduced-motion:reduce){ .menu-karte img,.eindruecke-gitter img{transition:none} }
+
+  main .label:not(.vlogo .label){font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:.01em;font-weight:400;font-size:clamp(17px,1.5vw,20px)}
+  .nacht{position:relative;height:min(86vh,760px);overflow:hidden;background:#151311}
+  .nacht img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.6)}
+  .nacht-text{position:absolute;left:0;right:0;bottom:12%;text-align:center;padding:0 20px;color:#fff}
+  .nacht-zeile{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.4vw,58px);line-height:1.1;max-width:17ch;margin:0 auto 30px;color:#fff}
+  .nacht-knopf{display:inline-block;border:1px solid rgba(255,255,255,.85);color:#fff;text-decoration:none;padding:15px 30px;font-family:var(--sans);font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;border-radius:0}
+  .nacht-knopf:hover{background:#fff;color:#151311}
+
 </style>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -449,7 +458,7 @@
 <body>
 
 <header class="kopf" id="kopf">
-  <a class="marke" href="/" aria-label="VIENERO Startseite"><span class="wort"><img src="VIENERO-Logo-transparent.png" width="811" height="219" alt="VIENERO"></span><span class="slogan">Der mediterrane Wiener</span></a>
+  <a class="marke" href="/" aria-label="VIENERO Startseite"><span class="wort"><img src="VIENERO-Logo-transparent.png" width="811" height="219" alt="VIENERO"></span><span class="slogan">Der Wiener. Mediterran.</span></a>
   <nav aria-label="Hauptnavigation">
     <a class="label nur-breit" href="menu.html">Menu</a>
     <a class="label nur-breit" href="VIENERO-Weinkarte.pdf">Wein</a>
@@ -466,7 +475,7 @@
 <main>
   <section class="vbuehne" aria-label="VIENERO im Video">
     <div class="vlogo">
-      <h1 class="vh1"><img src="VIENERO-Logo-Weiss.png" width="811" height="219" alt="VIENERO Restaurant 1010 Wien"><span class="label">Der mediterrane Wiener</span></h1>
+      <h1 class="vh1"><img src="VIENERO-Logo-Weiss.png" width="811" height="219" alt="VIENERO Restaurant 1010 Wien"><span class="label">Der Wiener. Mediterran.</span></h1>
       <nav class="vthemen" aria-label="Unsere Küche">
         <a href="pasta-wien.html">Pasta</a><span aria-hidden="true">·</span><a href="steak-wien.html">Steak</a><span aria-hidden="true">·</span><a href="fisch-wien.html">Fisch</a><span aria-hidden="true">·</span><a href="cocktailbar.html">Cocktails</a>
       </nav>
@@ -487,11 +496,11 @@
       </nav>
     </div>
     <div class="vhinter" aria-hidden="true">
-      <video autoplay muted loop playsinline preload="auto" poster="VIENERO-Video-Abend-Poster.jpg"><source src="VIENERO-Video-Abend.mp4" type="video/mp4"></video>
+      <video autoplay muted loop playsinline preload="auto" poster="VIENERO-Video-Hero-Poster.jpg"><source src="VIENERO-Video-Hero.mp4" type="video/mp4"></video>
     </div>
     <div class="vfilm">
-      <img src="VIENERO-Video-Abend-Poster.jpg" alt="Der Speisesaal des VIENERO mit Kristallluster, weiß gedeckten Tischen und Gerichten.">
-      <video autoplay muted loop playsinline preload="auto" poster="VIENERO-Video-Abend-Poster.jpg" aria-hidden="true"><source src="VIENERO-Video-Abend.mp4" type="video/mp4"></video>
+      <img src="VIENERO-Video-Hero-Poster.jpg" alt="Pasta al Tartufo mit frisch gehobeltem schwarzem Trüffel und einem Glas Weißwein im VIENERO.">
+      <video autoplay muted loop playsinline preload="auto" poster="VIENERO-Video-Hero-Poster.jpg" aria-hidden="true"><source src="VIENERO-Video-Hero.mp4" type="video/mp4"></video>
     </div>
   </section>
 
@@ -552,9 +561,17 @@
   </section>
 
   <section class="einleitung">
-    <p class="label">Willkommen im VIENERO</p>
-    <h2><span>Ein Abend,</span><span>der länger bleibt.</span></h2>
-    <p>Unter Kristalllustern und warmem Licht kochen wir die Wiener Klassiker und das Beste vom Mittelmeer, mit Pasta aus unserer eigenen Manufaktur. Mittags und abends, jeden Tag. Und wenn die Küche schließt, geht es an der Bar weiter, bis Mitternacht.</p>
+    <p class="label">Was ist VIENERO</p>
+    <h2><span>Der Wiener.</span><span>Mediterran.</span></h2>
+    <p>Ein Restaurant und eine Bar direkt am Stadtpark, wo Wien und das Mittelmeer am selben Tisch sitzen. Wiener Schnitzel vom Kalb neben Pasta al Tartufo, Wolfsbarsch vom Grill neben einem Glas Wein aus Österreich. Ehrliche Zutaten von Wiesbauer Gourmet, Eishken und Öfferl, Pasta aus unserer eigenen Manufaktur. Und danach noch ein Drink an der Bar bis Mitternacht.</p>
+  </section>
+
+  <section class="nacht" aria-label="Abends im VIENERO">
+    <img src="VIENERO-Gaeste.jpg" alt="Abends im VIENERO: Gäste an voll besetzten Tischen unter warmem Licht" loading="lazy">
+    <div class="nacht-text">
+      <p class="nacht-zeile">Wenn jeder Tisch besetzt ist und keiner nach Hause will.</p>
+      <a class="nacht-knopf" href="#reservieren">Tisch reservieren</a>
+    </div>
   </section>
 
   <section class="gericht">
@@ -608,7 +625,7 @@
 
 
   <section class="haus" aria-label="Feiern im VIENERO">
-    <img src="VIENERO-Hinterer-Raum-Galerie.webp" alt="Der hintere Speisesaal des VIENERO mit Ziegelwand, Kristallluster und weiß gedeckten Tischen." loading="lazy">
+    <img src="VIENERO-Champagner-Feier.webp" alt="Champagner im Kühler und Gläser, bereit für eine Feier im VIENERO." loading="lazy">
     <div class="inhalt">
       <p class="label">Feiern und Gruppen</p>
       <h2>Ihr Abend,<br>unser ganzes Haus.</h2>
@@ -621,11 +638,11 @@
   <section class="eindruecke" id="eindruecke" aria-labelledby="eindruecke-titel">
     <h2 id="eindruecke-titel" class="gefuehl">Es ist nicht nur Essen.<br>Es ist ein Gefühl.</h2>
     <div class="momente">
-      <figure class="m-breit"><img src="VIENERO-Abend.webp" alt="Voller Gastgarten am Abend vor dem VIENERO" loading="lazy"><figcaption>Wenn draußen jeder Tisch besetzt ist und keiner nach Hause will.</figcaption></figure>
-      <figure class="m-hoch"><img src="VIENERO-Foto-Tartufo.webp" alt="Pasta al Tartufo mit schwarzem Trüffel" loading="lazy"><figcaption>Trüffel, frisch über die Pasta gehobelt.</figcaption></figure>
-      <figure class="m-hoch m-tief"><img src="VIENERO-Champagner-klein.webp" alt="Champagner an der Bar" loading="lazy"><figcaption>Und dann doch noch ein Glas.</figcaption></figure>
-      <figure class="m-quer"><img src="VIENERO-Foto-Schnitzel.webp" alt="Wiener Schnitzel vom Kalb mit Zitrone" loading="lazy"><figcaption>Goldbraun, so wie es in Wien sein soll.</figcaption></figure>
-      <figure class="m-quer"><img src="VIENERO-Foto-Tiramisu.webp" alt="Tiramisu" loading="lazy"><figcaption>Der Löffel, um den sich alle streiten.</figcaption></figure>
+      <figure class="m-breit"><img src="VIENERO-Fassade-Garten.webp" alt="Der Eingang des VIENERO am Dr.-Karl-Lueger-Platz mit offenen Türen, Lustern und Grün davor" loading="lazy"><figcaption>Die Türen offen, drinnen schon Licht.</figcaption></figure>
+      <figure class="m-hoch"><img src="VIENERO-Kueche-Handarbeit.webp" alt="Ein Koch des VIENERO bereitet in der Küche von Hand Fleisch vor" loading="lazy"><figcaption>Handarbeit, jeden Tag aufs Neue.</figcaption></figure>
+      <figure class="m-hoch m-tief"><img src="VIENERO-Champagner-Einschenken.webp" alt="Champagner wird im VIENERO in ein Glas eingeschenkt" loading="lazy"><figcaption>Und dann doch noch ein Glas.</figcaption></figure>
+      <figure class="m-quer"><img src="VIENERO-Kueche-Pass.webp" alt="Ein Koch richtet im VIENERO Teller am Pass an" loading="lazy"><figcaption>Am Pass, kurz bevor es rausgeht.</figcaption></figure>
+      <figure class="m-quer"><img src="VIENERO-Luster.webp" alt="Ein Kristallluster vor der Ziegelwand im hinteren Saal des VIENERO" loading="lazy"><figcaption>Unter Kristall, mitten in Wien.</figcaption></figure>
     </div>
     <p class="momente-mehr"><a href="https://www.instagram.com/vienero.vienna" target="_blank" rel="noopener">Mehr Momente auf Instagram</a></p>
   </section>
@@ -676,7 +693,7 @@
   <div class="fuss-raster">
     <div>
       <p class="marke"><img src="VIENERO-Logo-Weiss.png" width="811" height="219" alt="VIENERO"></p>
-      <p>Der mediterrane Wiener<br>Restaurant und Bar<br>früher Le Pic</p>
+      <p>Der Wiener. Mediterran.<br>Restaurant und Bar<br>früher Le Pic</p>
     </div>
     <div>
       <h4 class="label">Besuch</h4>
