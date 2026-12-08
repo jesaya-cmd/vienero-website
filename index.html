@@ -393,7 +393,9 @@
 
   main .label:not(.vlogo .label){font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:.01em;font-weight:400;font-size:clamp(17px,1.5vw,20px)}
   .nacht{position:relative;height:min(86vh,760px);overflow:hidden;background:#151311}
-  .nacht img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.6)}
+  .nacht img{width:100%;height:100%;object-fit:cover;object-position:47% 0%;display:block;filter:brightness(.8)}
+  .nacht::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,13,10,0) 35%,rgba(15,13,10,.75) 100%)}
+  .nacht-text{z-index:2}
   .nacht-text{position:absolute;left:0;right:0;bottom:12%;text-align:center;padding:0 20px;color:#fff}
   .nacht-zeile{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.4vw,58px);line-height:1.1;max-width:17ch;margin:0 auto 30px;color:#fff}
   .nacht-knopf{display:inline-block;border:1px solid rgba(255,255,255,.85);color:#fff;text-decoration:none;padding:15px 30px;font-family:var(--sans);font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;border-radius:0}
@@ -504,6 +506,14 @@
     </div>
   </section>
 
+  <section class="nacht" aria-label="Abends im VIENERO">
+    <img src="VIENERO-Abend-Gaeste.webp" alt="Abends vor dem VIENERO: das beleuchtete Schild, Gäste mit Wein auf der Terrasse und die Bar mit Kristallluster." loading="lazy">
+    <div class="nacht-text">
+      <p class="nacht-zeile">Wenn jeder Tisch besetzt ist und keiner nach Hause will.</p>
+      <a class="nacht-knopf" href="#reservieren">Tisch reservieren</a>
+    </div>
+  </section>
+
   <section class="saison programm" id="saison-bereich" aria-labelledby="saison-titel">
     <div class="saison-kopf">
       <p class="label">Programm</p>
@@ -566,13 +576,6 @@
     <p>Ein Restaurant und eine Bar direkt am Stadtpark, wo Wien und das Mittelmeer am selben Tisch sitzen. Wiener Schnitzel vom Kalb neben Pasta al Tartufo, Wolfsbarsch vom Grill neben einem Glas Wein aus Österreich. Ehrliche Zutaten von Wiesbauer Gourmet, Eishken und Öfferl, Pasta aus unserer eigenen Manufaktur. Und danach noch ein Drink an der Bar bis Mitternacht.</p>
   </section>
 
-  <section class="nacht" aria-label="Abends im VIENERO">
-    <img src="VIENERO-Gaeste.jpg" alt="Abends im VIENERO: Gäste an voll besetzten Tischen unter warmem Licht" loading="lazy">
-    <div class="nacht-text">
-      <p class="nacht-zeile">Wenn jeder Tisch besetzt ist und keiner nach Hause will.</p>
-      <a class="nacht-knopf" href="#reservieren">Tisch reservieren</a>
-    </div>
-  </section>
 
   <section class="gericht">
     <div class="bild"><img src="1-VIENERO-Wiener-Schnitzel.jpg" alt="Wiener Schnitzel vom Kalb mit Zitrone im VIENERO." loading="lazy"></div>
