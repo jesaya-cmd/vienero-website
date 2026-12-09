@@ -106,7 +106,7 @@
   /* ===== Reservieren-Leiste: am Handy unten fix, am Computer als Knopf rechts unten ===== */
   function leiste() {
     var p = location.pathname;
-    if (/reservierung|book-a-table|impressum|datenschutz|presse|service|aktion|preopening/.test(p)) return;
+    if (/reservierung|book-a-table|impressum|datenschutz|presse|service|aktion|preopening|jobs|karriere/.test(p)) return;
     if (document.getElementById('vnLeiste')) return;
     var LL = {
       en: {res: 'Book a table', tel: 'Call', info: '★ 4.4 on Google · more than 1,500 reviews'},
@@ -130,6 +130,13 @@
       else if (st >= 9 && st < 18) { L.res = Z.abend; vorwahl = 'heute'; }
       else if (st >= 21) { L.res = Z.morgen; vorwahl = 'morgen'; }
     } catch (e) {}
+    /* Auf Feier- und Firmenseiten fuehrt die Leiste zum Anfrageformular statt zur Tischreservierung */
+    var anfrageBox = document.getElementById('vnAnfrage');
+    if (anfrageBox && /veranstaltungen|weihnachtsfeier|firmenfeier|corporate-events|catering|group-dining|gruppen-restaurant/.test(p)) {
+      L.res = lg === 'de' ? 'Angebot anfragen' : 'Request an offer';
+      L.info = lg === 'de' ? 'Unverbindliches Angebot innerhalb von 24 Stunden' : 'Tailored offer within 24 hours, no obligation';
+      vorwahl = '';
+    }
     var css = document.createElement('style');
     css.textContent =
       '#vnLeiste{position:fixed;left:0;right:0;bottom:0;z-index:9000;background:rgba(47,49,51,.97);color:#F8F5EE;' +
@@ -151,7 +158,8 @@
       '#vnLeiste a{padding:11px 10px;font-size:13px;white-space:nowrap}' +
       'body.vnPlatz{padding-bottom:0}}';
     document.head.appendChild(css);
-    var anker = document.getElementById('reservieren') || document.getElementById('reserve');
+    var anker = (anfrageBox && vorwahl === '' && /Angebot|offer/.test(L.res)) ? anfrageBox : (document.getElementById('reservieren') || document.getElementById('reserve') || document.getElementById('reserver') || document.getElementById('prenota'));
+    if (anker && anker === anfrageBox && !anker.id) anker = null;
     var ziel = anker ? '#' + anker.id : (lg === 'en' ? 'book-a-table.html' : 'reservierung.html') + (vorwahl ? '?tag=' + vorwahl : '');
     var d = document.createElement('div');
     d.id = 'vnLeiste';
@@ -191,6 +199,8 @@
     /* Wer gebucht hat, bekommt die Einladung danach nicht mehr */
     if (/danke-reservierung/.test(p)) { try { localStorage.setItem('vn_aperitivo', 'gebucht|' + Date.now()); } catch (e) {} return; }
     if (/impressum|datenschutz|presse|service|aktion|preopening|freunde|jobs|karriere/.test(p)) return;
+    /* Auf Feier- und Firmenseiten keine Prosecco-Einladung: dort geht es um Angebote, nicht um einen Tisch */
+    if (/veranstaltungen|weihnachtsfeier|firmenfeier|corporate-events|catering|group-dining|gruppen-restaurant/.test(p)) return;
     var lg = (document.documentElement.lang || 'de').slice(0, 2).toLowerCase() === 'de' ? 'de' : 'en';
     var T = {
       de: {kick: 'Kleine Einladung', titel: 'Ein Glas Prosecco zur Begrüßung',
