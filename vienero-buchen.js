@@ -10,7 +10,8 @@
     de: { titel: 'Tisch in einer Minute reservieren', sub: 'Kostenlos, ohne Anmeldung, Bestätigung sofort per Mail.',
       pers: 'Personen', tag: 'Wann?', heute: 'Heute', morgen: 'Morgen', anders: 'Anderer Tag',
       wt: ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'], lade: 'Der Kalender lädt ein paar Sekunden. Lieber anrufen?',
-      tel: '01 913 70 05', gross: 'Ab 9 Personen bitte kurz anrufen.',
+      tel: '01 913 70 05', gross: 'Gruppen bis 20 Personen buchst du direkt hier. Mehr Gäste oder ein eigenes Menu? <a href="gruppen-restaurant-wien.html#vnAnfrage">Gruppenanfrage</a>',
+      mehr: 'Mehr Personen', ueber: 'über 20', gruppeUrl: 'gruppen-restaurant-wien.html#vnAnfrage',
       anlass: '<b>Geburtstag, Jahrestag oder Geschäftsessen?</b> Schreib es bei der Reservierung dazu, wir bereiten etwas vor.',
       presse: 'Bekannt aus Falstaff und KURIER freizeit', quelle: 'Google Bewertung',
       zitate: [['Hervorragendes Essen, tolle Qualität und ein unglaublich schneller und aufmerksamer Service.', 'Karolina H.'],
@@ -19,7 +20,8 @@
     en: { titel: 'Book your table in one minute', sub: 'Free of charge, no account needed, instant confirmation by email.',
       pers: 'Guests', tag: 'When?', heute: 'Today', morgen: 'Tomorrow', anders: 'Other date',
       wt: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], lade: 'The calendar takes a few seconds to load. Prefer to call?',
-      tel: '+43 1 913 70 05', gross: 'For 9 or more guests please give us a call.',
+      tel: '+43 1 913 70 05', gross: 'Groups of up to 20 can book right here. More guests or a set menu? <a href="group-dining-vienna.html#book">Group request</a>',
+      mehr: 'More guests', ueber: 'over 20', gruppeUrl: 'group-dining-vienna.html#book',
       anlass: '<b>Birthday, anniversary or business dinner?</b> Mention it when you book and we will prepare something.',
       presse: 'As featured in Falstaff and KURIER freizeit', quelle: 'Google review, translated from German',
       zitate: [['Excellent food, great quality and incredibly fast, attentive service.', 'Karolina H.'],
@@ -49,6 +51,10 @@
       '.vnb button{border:1px solid #E4DFD4;background:#FDFBF7;color:#2F3133;border-radius:0;padding:10px 15px;font:500 14px Libre Franklin,Arial,sans-serif;cursor:pointer;min-width:46px}' +
       '.vnb button[aria-pressed="true"]{background:#C8A76A;border-color:#C8A76A;color:#2F3133;font-weight:600}' +
       '.vnb button:focus-visible{outline:2px solid #C8A76A;outline-offset:2px}' +
+      '.vnb select.vnb-mehr{-webkit-appearance:none;appearance:none;border:1px solid #E4DFD4;background:#FDFBF7;color:#2F3133;border-radius:0;padding:10px 26px 10px 14px;font:500 14px Libre Franklin,Arial,sans-serif;cursor:pointer;width:72px;background-image:linear-gradient(45deg,transparent 50%,#8E7134 50%),linear-gradient(135deg,#8E7134 50%,transparent 50%);background-position:calc(100% - 14px) 52%,calc(100% - 9px) 52%;background-size:5px 5px;background-repeat:no-repeat}' +
+      '.vnb select.vnb-mehr.an{background-color:#C8A76A;border-color:#C8A76A;font-weight:600}' +
+      '.vnb select.vnb-mehr:focus-visible{outline:2px solid #C8A76A;outline-offset:2px}' +
+      '.vnb .vnb-klein a{color:#2F3133;text-decoration:none;border-bottom:1px solid #C8A76A;white-space:nowrap}' +
       '.vnb .vnb-hinweis{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:center;font-size:12.5px;color:rgba(47,49,51,.7);background:#FBF8F1;border:1px solid #EFE8DA;border-radius:0;padding:9px 12px;margin:4px 0 10px;text-align:center}' +
       '.vnb .vnb-hinweis a{color:#2F3133;text-decoration:none;border-bottom:1px solid #C8A76A;white-space:nowrap}' +
       '.vnb iframe{display:block;width:100%;height:700px;border:0;border-radius:0;background:#fff}' +
@@ -76,6 +82,10 @@
     var html = (ohneTitel ? '' : '<h2>' + t.titel + '</h2><p class="vnb-sub">' + t.sub + '</p>') +
       '<span class="vnb-l">' + t.pers + '</span><div class="vnb-reihe" data-gruppe="pax">';
     for (var p = 1; p <= 8; p++) html += '<button type="button" data-pax="' + p + '" aria-pressed="' + (p === 2) + '">' + p + '</button>';
+    /* Groessere Gruppen: 9 bis 20 direkt buchbar, darueber zur Gruppenanfrage */
+    html += '<select class="vnb-mehr" aria-label="' + t.mehr + '"><option value="">9+</option>';
+    for (var q = 9; q <= 20; q++) html += '<option value="' + q + '">' + q + '</option>';
+    html += '<option value="gruppe">' + t.ueber + '</option></select>';
     html += '</div><span class="vnb-l">' + t.tag + '</span><div class="vnb-reihe" data-gruppe="tag">';
     for (var k = 0; k < tage.length; k++) html += '<button type="button" data-tag="' + iso(tage[k].d) + '" aria-pressed="false">' + tage[k].n + '</button>';
     html += '<button type="button" data-tag="" aria-pressed="false">' + t.anders + '</button></div>' +
@@ -117,10 +127,19 @@
         }
       } catch (e) {}
     }
+    var mehr = div.querySelector('.vnb-mehr');
+    mehr.addEventListener('change', function () {
+      var v = mehr.value;
+      if (v === 'gruppe') { location.href = t.gruppeUrl; return; }
+      if (!v) return;
+      pax = +v; waehlen('pax', null); mehr.className = 'vnb-mehr an';
+      if (tag !== null) laden();
+      if (window.vnKlick) window.vnKlick('reservieren');
+    });
     div.addEventListener('click', function (ev) {
       var b = ev.target.closest ? ev.target.closest('button') : null;
       if (!b) return;
-      if (b.hasAttribute('data-pax')) { pax = +b.getAttribute('data-pax'); waehlen('pax', b); if (tag !== null) laden(); }
+      if (b.hasAttribute('data-pax')) { pax = +b.getAttribute('data-pax'); waehlen('pax', b); mehr.value = ''; mehr.className = 'vnb-mehr'; if (tag !== null) laden(); }
       if (b.hasAttribute('data-tag')) { tag = b.getAttribute('data-tag'); waehlen('tag', b); laden(); zeigen(); }
       if (window.vnKlick) window.vnKlick('reservieren');
     });
