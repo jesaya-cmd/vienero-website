@@ -64,9 +64,10 @@
   .fuss{background:var(--tinte);color:rgba(247,243,236,.7);padding:28px clamp(16px,4vw,48px) 40px;border-top:1px solid rgba(247,243,236,.14);display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:14px}
   .fuss a{text-decoration:none;border-bottom:1px solid rgba(247,243,236,.3)}
   @media (max-width:860px){
-    .buehne{grid-template-columns:1fr;min-height:0}
+    .buehne{grid-template-columns:minmax(0,1fr);min-height:0}
+    h1{font-size:clamp(30px,9.2vw,44px);hyphens:auto;overflow-wrap:break-word}
     .buehne .bild{aspect-ratio:4/5}
-    .raster{grid-template-columns:1fr;gap:40px}
+    .raster{grid-template-columns:minmax(0,1fr);gap:40px}
     .kopf nav{display:none}
   }
 </style>
