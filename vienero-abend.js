@@ -12,29 +12,29 @@
 
     var css = document.createElement('style');
     css.textContent =
-      '.vn-merk{display:inline-block;margin-top:6px;padding:0 0 1px;border:0;border-bottom:1px solid rgba(142,113,52,.45);background:none;cursor:pointer;font:italic 300 15px/1.5 Fraunces,Georgia,serif;letter-spacing:0;color:#8E7134}' +
+      '.vn-merk{display:inline-block;margin-top:6px;padding:0 0 1px;border:0;border-bottom:1px solid rgba(142,113,52,.45);background:none;cursor:pointer;font:italic 300 15px/1.5 Bodoni Moda,Georgia,serif;letter-spacing:0;color:#8E7134}' +
       '.vn-merk[aria-pressed="true"]{color:#2F3133;border-bottom-color:#2F3133}' +
       '.vn-merk:focus-visible{outline:1px solid #8E7134;outline-offset:3px}' +
-      '#vnAbendLasche{position:fixed;left:0;bottom:118px;z-index:9100;display:none;background:#F8F5EE;color:#2F3133;border:1px solid #C8A76A;border-left:0;padding:10px 16px 10px 14px;cursor:pointer;font:500 11px/1.3 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:left}' +
-      '#vnAbendLasche i{display:block;font:italic 300 15px/1.2 Fraunces,Georgia,serif;letter-spacing:0;text-transform:none;color:#8E7134;margin-top:2px}' +
+      '#vnAbendLasche{position:fixed;left:0;bottom:118px;z-index:9100;display:none;background:#F8F5EE;color:#2F3133;border:1px solid #C8A76A;border-left:0;padding:10px 16px 10px 14px;cursor:pointer;font:500 11px/1.3 Libre Franklin,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:left}' +
+      '#vnAbendLasche i{display:block;font:italic 300 15px/1.2 Bodoni Moda,Georgia,serif;letter-spacing:0;text-transform:none;color:#8E7134;margin-top:2px}' +
       '#vnAbendLasche.da{display:block}' +
       '@media (min-width:761px){#vnAbendLasche{bottom:40px}}' +
       '#vnAbend{position:fixed;inset:0;z-index:9600;background:rgba(30,31,33,.45);display:none;align-items:center;justify-content:center;padding:16px}' +
       '#vnAbend.da{display:flex}' +
-      '#vnAbend .k{position:relative;width:100%;max-width:440px;max-height:88vh;overflow:auto;background:#F8F5EE;color:#2F3133;padding:34px 30px 26px;font:15px/1.5 Jost,sans-serif;text-align:center}' +
+      '#vnAbend .k{position:relative;width:100%;max-width:440px;max-height:88vh;overflow:auto;background:#F8F5EE;color:#2F3133;padding:34px 30px 26px;font:15px/1.5 Libre Franklin,Arial,sans-serif;text-align:center}' +
       '#vnAbend .k::before{content:"";position:absolute;inset:8px;border:1px solid rgba(142,113,52,.35);pointer-events:none}' +
       '#vnAbend .logo{display:block;width:120px;height:auto;margin:0 auto 18px}' +
-      '#vnAbend h2{font:italic 300 24px/1.2 Fraunces,Georgia,serif;margin:0 0 18px;color:#8E7134}' +
+      '#vnAbend h2{font:italic 300 24px/1.2 Bodoni Moda,Georgia,serif;margin:0 0 18px;color:#8E7134}' +
       '#vnAbend ul{list-style:none;margin:0 0 8px;padding:0;text-align:left}' +
       '#vnAbend li{display:flex;align-items:baseline;gap:8px;padding:7px 0}' +
       '#vnAbend li .n{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}' +
       '#vnAbend li .punkte{flex:1;min-width:12px;border-bottom:1px dotted rgba(47,49,51,.35);transform:translateY(-4px)}' +
       '#vnAbend li .p{font-size:13px;color:rgba(47,49,51,.7);white-space:nowrap}' +
-      '#vnAbend li button{border:0;background:none;color:rgba(47,49,51,.45);font:400 13px Jost,sans-serif;cursor:pointer;padding:0 0 0 6px}' +
+      '#vnAbend li button{border:0;background:none;color:rgba(47,49,51,.45);font:400 13px Libre Franklin,Arial,sans-serif;cursor:pointer;padding:0 0 0 6px}' +
       '#vnAbend .summe{display:flex;justify-content:space-between;border-top:1px solid rgba(142,113,52,.35);padding-top:10px;margin:6px 0 4px;font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}' +
-      '#vnAbend .hinw{font:italic 300 14px/1.45 Fraunces,Georgia,serif;color:rgba(47,49,51,.6);margin:4px 0 20px;text-align:left}' +
-      '#vnAbend a.j{display:inline-block;padding:14px 32px;border-radius:0;background:#C8A76A;color:#2F3133;text-decoration:none;font:500 11.5px Jost,sans-serif;letter-spacing:2px;text-transform:uppercase}' +
-      '#vnAbend button.zu{display:block;margin:14px auto 0;border:0;background:none;cursor:pointer;font:500 10.5px Jost,sans-serif;letter-spacing:2px;text-transform:uppercase;color:rgba(47,49,51,.6)}';
+      '#vnAbend .hinw{font:italic 300 14px/1.45 Bodoni Moda,Georgia,serif;color:rgba(47,49,51,.6);margin:4px 0 20px;text-align:left}' +
+      '#vnAbend a.j{display:inline-block;padding:14px 32px;border-radius:0;background:#C8A76A;color:#2F3133;text-decoration:none;font:500 11.5px Libre Franklin,Arial,sans-serif;letter-spacing:2px;text-transform:uppercase}' +
+      '#vnAbend button.zu{display:block;margin:14px auto 0;border:0;background:none;cursor:pointer;font:500 10.5px Libre Franklin,Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:rgba(47,49,51,.6)}';
     document.head.appendChild(css);
 
     var wahl = lies();
