@@ -13,7 +13,7 @@
       tel: '01 913 70 05', gross: 'Gruppen bis 20 Personen buchst du direkt hier. Mehr Gäste oder ein eigenes Menu? <a href="gruppen-restaurant-wien.html#vnAnfrage">Gruppenanfrage</a>',
       mehr: 'Mehr Personen', ueber: 'über 20', gruppeUrl: 'gruppen-restaurant-wien.html#vnAnfrage',
       anlass: '<b>Geburtstag, Jahrestag oder Geschäftsessen?</b> Schreib es bei der Reservierung dazu, wir bereiten etwas vor.',
-      presse: 'Bekannt aus Falstaff und KURIER freizeit', quelle: 'Google Bewertung',
+      presse: 'Bekannt aus Falstaff, KURIER freizeit und WIENERIN', quelle: 'Google Bewertung',
       zitate: [['Hervorragendes Essen, tolle Qualität und ein unglaublich schneller und aufmerksamer Service.', 'Karolina H.'],
                ['Wer rundum perfekten Genuss erleben will, geht ins Vienero.', 'Peter K.'],
                ['Ich habe hier einen rundum gelungenen Abend verbracht.', 'Maria D.']] },
@@ -23,7 +23,7 @@
       tel: '+43 1 913 70 05', gross: 'Groups of up to 20 can book right here. More guests or a set menu? <a href="group-dining-vienna.html#book">Group request</a>',
       mehr: 'More guests', ueber: 'over 20', gruppeUrl: 'group-dining-vienna.html#book',
       anlass: '<b>Birthday, anniversary or business dinner?</b> Mention it when you book and we will prepare something.',
-      presse: 'As featured in Falstaff and KURIER freizeit', quelle: 'Google review, translated from German',
+      presse: 'As featured in Falstaff, KURIER freizeit and WIENERIN', quelle: 'Google review, translated from German',
       zitate: [['Excellent food, great quality and incredibly fast, attentive service.', 'Karolina H.'],
                ['Anyone who wants all round perfect enjoyment goes to Vienero.', 'Peter K.'],
                ['I spent a thoroughly successful evening here.', 'Maria D.']] }
