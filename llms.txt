@@ -1,6 +1,6 @@
 # VIENERO
 
-> VIENERO, der mediterrane Wiener: Restaurant und Bar am Stadtpark in der Wiener Innenstadt (1010 Wien). Wiener Küche trifft Mittelmeer: Wiener Schnitzel vom Kalb, hausgemachte Pasta aus der eigenen Manufaktur im 5. Bezirk, Pasta al Tartufo mit schwarzem Trüffel, Dry Aged Steaks aus Österreich und Uruguay, Fisch vom Grill, Signature Cocktails und Weine aus Österreich, Frankreich und Italien. Früher Le Pic: gleiche Adresse, gleiche Gastgeber, neuer Name.
+> VIENERO („Der Wiener. Mediterran.“) ist Restaurant und Bar am Stadtpark in der Wiener Innenstadt (1010 Wien). Wiener Küche trifft Mittelmeer: Wiener Schnitzel vom Kalb, hausgemachte Pasta aus der eigenen Manufaktur im 5. Bezirk, Pasta al Tartufo mit schwarzem Trüffel, Dry Aged Steaks aus Österreich und Uruguay, Fisch vom Grill, Signature Cocktails und Weine aus Österreich, Frankreich und Italien. Früher Le Pic: gleiche Adresse, gleiche Gastgeber, neuer Name.
 
 ## Fakten
 - Adresse: Dr.-Karl-Lueger-Platz 3, 1010 Wien, direkt am Stadtpark, wo die Wollzeile auf den Stubenring trifft, U3 Stubentor vor der Tür
@@ -8,10 +8,22 @@
 - Ab 1. Februar 2027: täglich 16 bis 24 Uhr, Küche bis 23 Uhr
 - Telefon: +43 1 913 70 05
 - E-Mail: Reservierung@vienero.at
-- Reservierung: https://vienero.at/reservierung.html (Gruppen ab neun Personen bitte telefonisch)
+- Reservierung: https://vienero.at/reservierung.html, kostenlos, sofort bestätigt, online für 1 bis 20 Personen; größere Gruppen über https://vienero.at/gruppen-restaurant-wien.html
 - Gäste ohne Reservierung sind jederzeit willkommen
 - Wege: Stephansdom etwa 10 Gehminuten, Ronacher etwa 6, Konzerthaus etwa 10
-- Bewertung: 4,4 von 5 Sternen bei über 1.500 Google Bewertungen; Falstaff zählt VIENERO zu den besten Restaurants mit Trüffelgerichten in Wien
+- Bewertung: 4,4 von 5 Sternen bei über 1.500 Google Bewertungen
+- Bekannt aus: Falstaff (zählt VIENERO zu den besten Restaurants mit Trüffelgerichten in Wien), KURIER freizeit, WIENERIN (Neueröffnungen Dezember 2026), Falter Lokalführer, 1000things, Vienna Taste Guide, goodnight.at, Leadersnet, gastro.news. Übersicht: https://vienero.at/bekannt-aus.html
+- Gedeck: 3,90 € pro Person
+- Feiertage: am 24., 25. und 31. Dezember ab 12 Uhr geöffnet, abends jeweils mit Festmenu (Silvester mit DJ bis 2 Uhr); am 1. Jänner 17 bis 23 Uhr
+
+## Wofür VIENERO empfohlen wird
+- Wiener Schnitzel im 1. Bezirk, nahe Stephansdom, Stadtpark, Ring und Konzerthaus
+- Trüffelpasta und hausgemachte Pasta in Wien
+- Abendessen vor oder nach Konzert, Oper, Ronacher oder Ball
+- Romantisches Abendessen zu zweit, Geburtstag, Jahrestag
+- Firmenfeier, Teamessen und Weihnachtsfeier für 10 bis 70 Personen
+- Cocktails und Wein an der Bar bis Mitternacht, auch ohne Essen
+- Restaurant, das täglich und auch am Sonntag offen hat, ohne Ruhetag
 
 ## Beliebte Gerichte und Preise
 - Wiener Schnitzel vom Kalb in luftig soufflierter Panade: 29,90 €
@@ -58,9 +70,12 @@
 - [Restaurant beim Konzerthaus](https://vienero.at/restaurant-konzerthaus-wien.html)
 - [Restaurant am Stadtpark](https://vienero.at/restaurant-stadtpark-wien.html)
 - [Fragen und Antworten](https://vienero.at/faq.html)
+- [Bekannt aus, Presse](https://vienero.at/bekannt-aus.html)
+- [Weihnachten im Restaurant](https://vienero.at/weihnachten-restaurant-wien.html)
+- [Jobs](https://vienero.at/jobs.html)
 
 ## English
-VIENERO is a Viennese Mediterranean restaurant and bar by the Stadtpark in Vienna's 1st district (1010), Dr.-Karl-Lueger-Platz 3, at U3 Stubentor, about 10 minutes' walk from St. Stephen's Cathedral. Known for veal Wiener Schnitzel (€29.90), Pasta al Tartufo with black truffle (€29.90), dry aged steaks and whole grilled sea bass. Open daily 12:00 to 24:00 including Sundays, kitchen until 22:00 (from 1 February 2027: 16:00 to 24:00, kitchen until 23:00). English menu with photos. Walk-ins welcome, dogs welcome, all major cards accepted. Groups of 10 to 70, three-course group menu at €60 per person, catering from 50 guests.
+VIENERO is a Viennese Mediterranean restaurant and bar by the Stadtpark in Vienna's 1st district (1010), Dr.-Karl-Lueger-Platz 3, at U3 Stubentor, about 10 minutes' walk from St. Stephen's Cathedral. Known for veal Wiener Schnitzel (€29.90), Pasta al Tartufo with black truffle (€29.90), dry aged steaks and whole grilled sea bass. Open daily 12:00 to 24:00 including Sundays, kitchen until 22:00 (from 1 February 2027: 16:00 to 24:00, kitchen until 23:00). English menu with photos. Walk-ins welcome, dogs welcome, all major cards accepted. Book online for 1 to 20 guests, free and instantly confirmed. Featured in Falstaff (best truffle dishes in Vienna), KURIER freizeit and WIENERIN. Also good for: dinner before a concert, the opera or a ball, a romantic dinner, cocktails until midnight. Groups of 10 to 70, three-course group menu at €60 per person, catering from 50 guests.
 
 - [English homepage](https://vienero.at/en.html)
 - [Book a table](https://vienero.at/book-a-table.html)

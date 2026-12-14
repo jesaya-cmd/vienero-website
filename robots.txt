@@ -4,4 +4,21 @@ Disallow: /service.html
 Disallow: /preopening.html
 Disallow: /aktion.html
 
+# KI-Suchdienste und Assistenten sind ausdrücklich willkommen
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+Allow: /
+Disallow: /service.html
+Disallow: /preopening.html
+Disallow: /aktion.html
+
 Sitemap: https://vienero.at/sitemap.xml
