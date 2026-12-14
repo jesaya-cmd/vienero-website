@@ -804,5 +804,22 @@
   })();
 </script>
 <script>addEventListener('load',function(){setTimeout(function(){document.documentElement.classList.add('vn-licht')},120)});setTimeout(function(){document.documentElement.classList.add('vn-licht')},2500);</script>
+<script>(function(){
+/* Startbereich: Lichtleiste darf den Text nie berühren, und am Computer muss alles in den ersten Bildschirm passen */
+function sichtbar(e){return e.offsetParent&&getComputedStyle(e).display!='none'}
+function oben(vt){var o=null;[].forEach.call(vt.children,function(e){if(sichtbar(e)){var t=e.getBoundingClientRect().top;if(o===null||t<o)o=t}});return o}
+function ende(vt){var u=0;[].forEach.call(vt.children,function(e){if(sichtbar(e))u=Math.max(u,e.getBoundingClientRect().bottom)});return u}
+function passen(){var vb=document.querySelector('.vbuehne'),lg=document.querySelector('.vbuehne .vlogo'),vt=document.querySelector('.vbuehne .vtext');if(!vb||!lg||!vt)return;
+vt.style.paddingTop='';vb.style.minHeight='';[].forEach.call(vt.querySelectorAll('[data-vn-weg]'),function(e){e.style.display='';e.removeAttribute('data-vn-weg')});
+var weg=['p.ort','a.bewertung','p.label'],wi=0;
+for(var r=0;r<4;r++){
+ vt.style.paddingTop='';
+ for(var k=0;k<6;k++){var o=oben(vt);if(o===null)return;var fehlt=lg.getBoundingClientRect().bottom+26-o;if(fehlt<=0.5)break;
+  if(innerWidth>860){vt.style.paddingTop=(parseFloat(getComputedStyle(vt).paddingTop)+fehlt*2)+'px'}else{vb.style.minHeight=(vb.getBoundingClientRect().height+fehlt)+'px'}}
+ if(innerWidth<=860)return;
+ if(ende(vt)<=vb.getBoundingClientRect().bottom-16)return;
+ var x=null;while(wi<weg.length&&!x){x=vt.querySelector(':scope > '+weg[wi]);wi++;if(x&&!sichtbar(x))x=null}
+ if(!x)return;x.style.display='none';x.setAttribute('data-vn-weg','1')}}
+passen();addEventListener('load',passen);addEventListener('resize',passen);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(passen);})();</script>
 </body>
 </html>
