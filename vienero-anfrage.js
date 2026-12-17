@@ -163,10 +163,10 @@
 
     var knopf = form.querySelector('button');
 
-    /* Ab 1. Februar 2027 ist erst ab 16 Uhr offen: fruehere Zeiten sperren */
+    /* Fruehere Zeiten sperren (derzeit keine Einschraenkung) */
     function zeitenPruefen() {
       var d = form.elements.datum.value, sel = form.elements.uhrzeit;
-      var spaet = d && d >= '2027-02-01';
+      var spaet = false;
       for (var i = 1; i < sel.options.length; i++) {
         var aus = spaet && parseInt(sel.options[i].text, 10) < 16;
         sel.options[i].disabled = aus;
