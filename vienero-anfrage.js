@@ -71,33 +71,33 @@
     var css = el('style');
     css.textContent =
       '.vna{background:#fff;border:1px solid rgba(142,113,52,.3);border-radius:0;padding:24px 20px;text-align:left}' +
-      '.vna h3{font-family:\'Bodoni Moda\',Fraunces,Georgia,serif;font-weight:400;font-size:22px;margin:0 0 4px;color:#2F3133}' +
+      '.vna h3{font-family:\'VIENERO Serif\',\'Arial Narrow\',sans-serif;font-weight:400;font-size:22px;margin:0 0 4px;color:#2F3133}' +
       '.vna .vna-sub{font-size:13.5px;color:rgba(47,49,51,.68);margin:0 0 18px}' +
       '.vna-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}' +
       '.vna-voll{grid-column:1/-1}' +
-      '.vna-mehr summary{cursor:pointer;font:600 12px/1.4 \'Libre Franklin\',Jost,system-ui,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#8E7134;padding:10px 0;border-top:1px solid #E4DFD4}' +
-      '.vna label{display:block;font:600 10.5px/1.4 \'Libre Franklin\',Jost,system-ui,sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:#8E7134;margin-bottom:5px}' +
-      '.vna input,.vna select,.vna textarea{width:100%;box-sizing:border-box;border:1px solid #E4DFD4;border-radius:0;padding:12px 13px;font:15px/1.4 \'Libre Franklin\',Jost,system-ui,sans-serif;color:#2F3133;background:#FDFBF7;-webkit-appearance:none;appearance:none}' +
+      '.vna-mehr summary{cursor:pointer;font:600 12px/1.4 \'Josefin Sans\',system-ui,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#8E7134;padding:10px 0;border-top:1px solid #E4DFD4}' +
+      '.vna label{display:block;font:600 10.5px/1.4 \'Josefin Sans\',system-ui,sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:#8E7134;margin-bottom:5px}' +
+      '.vna input,.vna select,.vna textarea{width:100%;box-sizing:border-box;border:1px solid #E4DFD4;border-radius:0;padding:12px 13px;font:15px/1.4 \'Josefin Sans\',system-ui,sans-serif;color:#2F3133;background:#FDFBF7;-webkit-appearance:none;appearance:none}' +
       '.vna select{background-image:linear-gradient(45deg,transparent 50%,#8E7134 50%),linear-gradient(135deg,#8E7134 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px}' +
       '.vna textarea{min-height:96px;resize:vertical}' +
       '.vna fieldset{border:0;margin:0;padding:0;min-width:0}' +
-      '.vna legend{display:block;font:600 10.5px/1.4 \'Libre Franklin\',Jost,system-ui,sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:#8E7134;margin-bottom:7px;padding:0}' +
+      '.vna legend{display:block;font:600 10.5px/1.4 \'Josefin Sans\',system-ui,sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:#8E7134;margin-bottom:7px;padding:0}' +
       '.vna-chips{display:flex;flex-wrap:wrap;gap:8px}' +
-      '.vna-chips label{display:inline-flex;align-items:center;gap:7px;margin:0;padding:9px 13px;border:1px solid #E4DFD4;border-radius:0;background:#FDFBF7;cursor:pointer;font:500 13.5px/1.2 \'Libre Franklin\',Jost,system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#2F3133}' +
+      '.vna-chips label{display:inline-flex;align-items:center;gap:7px;margin:0;padding:9px 13px;border:1px solid #E4DFD4;border-radius:0;background:#FDFBF7;cursor:pointer;font:500 13.5px/1.2 \'Josefin Sans\',system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#2F3133}' +
       '.vna-chips input{width:16px;height:16px;margin:0;padding:0;accent-color:#8E7134;-webkit-appearance:auto;appearance:auto}' +
       '.vna-chips label:has(input:checked){border-color:#C8A76A;background:#F6EEDD}' +
       '.vna-unter{margin-top:12px;padding:12px 14px;border-left:2px solid #C8A76A;background:#FBF8F1;border-radius:0}' +
       '.vna-unter[hidden]{display:none}' +
       '.vna input:focus,.vna select:focus,.vna textarea:focus{outline:2px solid #C8A76A;outline-offset:1px;border-color:#C8A76A}' +
       '.vna .vna-falle{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}' +
-      '.vna button{margin-top:18px;width:100%;border:0;border-radius:0;padding:15px 20px;background:#C8A76A;color:#2F3133;font:600 12.5px \'Libre Franklin\',Jost,system-ui,sans-serif;letter-spacing:2px;text-transform:uppercase;cursor:pointer}' +
+      '.vna button{margin-top:18px;width:100%;border:0;border-radius:0;padding:15px 20px;background:#C8A76A;color:#2F3133;font:600 12.5px \'Josefin Sans\',system-ui,sans-serif;letter-spacing:2px;text-transform:uppercase;cursor:pointer}' +
       '.vna button[disabled]{opacity:.6;cursor:default}' +
       '.vna .vna-klein{font-size:12px;color:rgba(47,49,51,.6);margin:12px 0 0;line-height:1.6}' +
       '.vna .vna-klein a{color:#8E7134}' +
       '.vna .vna-fehler{display:none;margin-top:14px;padding:14px;border-radius:0;background:#FBF3E6;font-size:14px;line-height:1.6}' +
       '.vna .vna-fehler a{color:#8E7134;font-weight:600}' +
       '.vna-danke{text-align:center;padding:10px 4px}' +
-      '.vna-danke b{display:block;font-family:\'Bodoni Moda\',Fraunces,Georgia,serif;font-weight:400;font-size:24px;margin-bottom:8px}' +
+      '.vna-danke b{display:block;font-family:\'VIENERO Serif\',\'Arial Narrow\',sans-serif;font-weight:400;font-size:24px;margin-bottom:8px}' +
       '.vna-danke p{font-size:14.5px;color:rgba(47,49,51,.75);line-height:1.7;margin:0}' +
       '@media (max-width:560px){.vna-grid{grid-template-columns:1fr}.vna{padding:20px 16px}}';
     document.head.appendChild(css);
