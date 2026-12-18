@@ -64,6 +64,7 @@
 - Angebot meist innerhalb von 24 Stunden
 
 ## Seiten
+- [Wiener Küche oder mediterran? Beides auf einem Menu (Blog)](https://vienero.at/blog-wiener-und-mediterran.html)
 - [Menu mit Preisen](https://vienero.at/menu.html)
 - [Tisch reservieren](https://vienero.at/reservierung.html)
 - [Wiener Schnitzel](https://vienero.at/wiener-schnitzel.html)
