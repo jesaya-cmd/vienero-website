@@ -8,11 +8,11 @@
   var ZIEL = 'https://script.google.com/macros/s/AKfycbx4_5Qh1dGi-EBwv_Fz3uUpVO4S-TRnhfEq2SbcNCjtyJXAkBORKECpc1W3AW6Rqy3H/exec';
   var CONV = 'AW-18506650716/KYqYCLXTyK8dENyo1PhE'; /* Anfrage Feier und Gruppe (Formular), Wert 50 */
   var ANLAESSE = ['Weihnachtsfeier', 'Firmenfeier', 'Geburtstag', 'Hochzeit oder Taufe',
-                  'Jubiläum', 'Kundenabend', 'Familienfeier', 'Catering', 'Sonstiges'];
+                  'Jubiläum', 'Kundenabend', 'Familienfeier', 'Catering', 'Reisegruppe', 'Sonstiges'];
   /* Englische Fassung: <div id="vnAnfrage" data-lang="en">. Die Werte gehen auf Deutsch
      ans Skript, damit Tabelle und Team-Mail einheitlich bleiben. */
   var ANLAESSE_EN = ['Christmas party', 'Company party', 'Birthday', 'Wedding or christening',
-                     'Anniversary', 'Client dinner', 'Family celebration', 'Catering', 'Other'];
+                     'Anniversary', 'Client dinner', 'Family celebration', 'Catering', 'Tour group', 'Other'];
   /* Benoetigte Leistungen: Werte gehen auf Deutsch ans Skript */
   var LEISTUNGEN = ['Speisen', 'Getränke', 'Dekoration', 'Entertainment', 'Service/Personal'];
   var LEISTUNGEN_EN = ['Food', 'Drinks', 'Decoration', 'Entertainment', 'Service/Staff'];
