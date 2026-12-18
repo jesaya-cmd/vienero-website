@@ -56,7 +56,7 @@ h1{font-family:'VIENERO Serif','Arial Narrow',sans-serif;font-weight:300;font-si
 footer{background:var(--anthrazit);color:rgba(248,245,238,.6);text-align:center;padding:30px 16px;font-size:11.5px;line-height:1.9;letter-spacing:.5px;}
 footer a{color:var(--gold);text-decoration:none;}
 @media (max-width:700px){.gitter{grid-template-columns:1fr;}}
-</style>
+.vn-vorteile{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(142,113,52,.25);border:1px solid rgba(142,113,52,.25);margin:0 0 22px;padding:0}.vn-vorteile li{background:#fbf8f2;padding:12px 10px;font-size:13px;line-height:1.45;text-align:center;color:#2f3133}.vn-vorteile b{display:block;font-family:'VIENERO Serif','Arial Narrow',sans-serif;font-weight:400;font-size:17px;letter-spacing:.02em;color:var(--braun,#8e7134)}@media(min-width:760px){.vn-vorteile{grid-template-columns:repeat(4,1fr)}}</style>
 <style>
 .liste{list-style:none;margin-top:6px;}
 .liste li{padding:10px 0 10px 22px;border-bottom:1px solid rgba(142,113,52,.2);position:relative;font-size:14.5px;line-height:1.7;color:rgba(47,49,51,.8);}
@@ -241,6 +241,14 @@ footer a{color:var(--gold);text-decoration:none;}
   <div class="aktion"><a class="btn gold" href="#anfrage">Firmenfeier anfragen</a><a class="btn" href="tel:+4319137005">01 913 70 05</a></div>
   <div class="fotos"><img src="VIENERO-Fassade-Eingang.webp" alt="Eingang des VIENERO am Dr.-Karl-Lueger-Platz 3 in Wien" loading="lazy"><img src="VIENERO-Raum-1.webp" alt="Champagner wird im VIENERO eingeschenkt" loading="lazy"><img src="VIENERO-Raum-2.webp" alt="Ein Koch richtet im VIENERO Teller am Pass an" loading="lazy"></div>
   <p class="hinweis">★ 4,4 auf Google · mehr als 1.500 Bewertungen · vegetarische, vegane und glutenfreie Speisen</p>
+  <section class="blk" id="anfrage">
+    <h2>Unverbindliches Angebot in 24 Stunden</h2>
+    <p>Wenige Angaben genügen. Wir halten den Raum für Sie frei und schicken Ihnen ein Angebot, das Sie direkt weiterleiten können.</p>
+    <ul class="vn-vorteile"><li><b>24 Stunden</b>bis zu Ihrem Angebot</li><li><b>Auf Rechnung</b>für Firmen und öffentliche Einrichtungen</li><li><b>Bis 70 Gäste</b>eigener Raum oder das ganze Lokal</li><li><b>U3 Stubentor</b>direkt vor der Tür, 1010 Wien</li></ul>
+    <div id="vnAnfrage" data-anlass="Firmenfeier"></div>
+    <p style="margin-top:18px">Lieber direkt? Schreiben Sie an <a href="mailto:Reservierung@vienero.at">Reservierung@vienero.at</a> oder rufen Sie an.</p>
+    <div class="aktion"><a class="btn" href="tel:+4319137005">01 913 70 05</a></div>
+  </section>
   <section class="blk" id="anlaesse">
     <h2>Für jeden Anlass im Unternehmen</h2>
     <ul class="liste"><li><b>Firmenfeiern:</b> Jubiläen, Erfolge und Abschlüsse feiern, vom Sektempfang bis zur Party mit DJ.</li><li><b>Teamessen:</b> das gemeinsame Abendessen für Ihre Abteilung, an der langen Tafel oder in einem eigenen Raum.</li><li><b>Kundenabende:</b> Kunden und Partner einladen, mit Menu nach Ihren Wünschen und Weinbegleitung aus unserer <a href="wein-wien.html">Weinkarte</a>.</li><li><b>Seminare und Tagungen:</b> das Abendessen nach Ihrem Seminar, kurze Wege von Hotels am Ring und am Stadtpark.</li><li><b>Weihnachtsfeiern:</b> festliche Menus und das ganze Lokal für Ihr Team, mehr auf unserer Seite zur <a href="weihnachtsfeier.html">Weihnachtsfeier</a>.</li><li><b>Incentives und Agenturen:</b> feste Gruppenmenus für Firmengruppen aus dem Ausland, Planung gerne schriftlich per Mail.</li></ul>
@@ -281,13 +289,7 @@ footer a{color:var(--gold);text-decoration:none;}
     <p style="font-size:12px;color:rgba(47,49,51,.65);margin-top:10px">Mit Klick wird Google Maps geladen und Daten werden an Google übertragen.</p></div>
   </div>
 </div>
-    <section class="blk" id="anfrage">
-    <h2>So fragen Sie an</h2>
-    <p>Schicken Sie uns Datum, Uhrzeit, Personenanzahl und Anlass. Wir reservieren den Raum und schicken Ihnen ein passendes Angebot, meist innerhalb von 24 Stunden.</p>
-    <div id="vnAnfrage" data-anlass="Firmenfeier"></div>
-    <p style="margin-top:18px">Lieber direkt? Schreiben Sie an <a href="mailto:Reservierung@vienero.at">Reservierung@vienero.at</a> oder rufen Sie an.</p>
-    <div class="aktion"><a class="btn" href="tel:+4319137005">01 913 70 05</a></div>
-  </section>
+  <div class="aktion"><a class="btn gold" href="#anfrage">Jetzt unverbindlich anfragen</a></div>
   <section class="blk">
     <h2>Häufige Fragen zur Firmenfeier</h2>
     <div class="faq"><details><summary>Wie viele Personen passen zu einer Firmenfeier ins VIENERO?</summary><p>Wir empfangen Firmengruppen ab 10 Personen. Für bis zu 50 Gäste gibt es zwei Räume nebeneinander nur für Ihre Gruppe, für bis zu 70 Gäste gehört Ihnen das ganze Restaurant samt Bar.</p></details><details><summary>Was kostet ein Firmenessen?</summary><p>Unser Gruppenmenu mit drei Gängen kostet 60 Euro pro Person, exklusive Getränke. Getränkepakete stellen wir nach Wunsch zusammen.</p></details><details><summary>Organisiert ihr DJ, Moderation und Dekoration?</summary><p>Ja. Wir organisieren DJ, Moderation, Blumenschmuck, Tischdekoration, Sektempfang und mehr nach Absprache.</p></details><details><summary>Wie läuft die Bezahlung?</summary><p>Private Feiern zahlen Sie per Vorauskasse, nach der Bestätigung kommt ein sicherer elektronischer Zahlungslink. Für Firmen und öffentliche Einrichtungen ist auch die Zahlung auf Rechnung möglich.</p></details><details><summary>Wann brauchen Sie die Speisenauswahl?</summary><p>Ab 20 Personen bitten wir um die endgültige Speisenauswahl 10 Tage vor der Veranstaltung.</p></details><details><summary>Wie schnell bekommen wir ein Angebot?</summary><p>Schicken Sie uns Datum, Uhrzeit, Personenanzahl und Anlass. Wir melden uns meist innerhalb von 24 Stunden mit einem passenden Angebot.</p></details><details><summary>Wo liegt das VIENERO?</summary><p>Am Dr.-Karl-Lueger-Platz 3 in 1010 Wien, direkt am Stadtpark. Die U3 Stubentor hält vor der Tür, das Hilton Vienna Park liegt zwei Gehminuten entfernt.</p></details></div>

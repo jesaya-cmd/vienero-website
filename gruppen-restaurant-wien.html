@@ -56,7 +56,7 @@ h1{font-family:'VIENERO Serif','Arial Narrow',sans-serif;font-weight:300;font-si
 footer{background:var(--anthrazit);color:rgba(248,245,238,.6);text-align:center;padding:30px 16px;font-size:11.5px;line-height:1.9;letter-spacing:.5px;}
 footer a{color:var(--gold);text-decoration:none;}
 @media (max-width:700px){.gitter{grid-template-columns:1fr;}}
-</style>
+.vn-vorteile{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(142,113,52,.25);border:1px solid rgba(142,113,52,.25);margin:0 0 22px;padding:0}.vn-vorteile li{background:#fbf8f2;padding:12px 10px;font-size:13px;line-height:1.45;text-align:center;color:#2f3133}.vn-vorteile b{display:block;font-family:'VIENERO Serif','Arial Narrow',sans-serif;font-weight:400;font-size:17px;letter-spacing:.02em;color:var(--braun,#8e7134)}@media(min-width:760px){.vn-vorteile{grid-template-columns:repeat(4,1fr)}}</style>
 <style>
 .liste{list-style:none;margin-top:6px;}
 .liste li{padding:10px 0 10px 22px;border-bottom:1px solid rgba(142,113,52,.2);position:relative;font-size:14.5px;line-height:1.7;color:rgba(47,49,51,.8);}
@@ -251,6 +251,14 @@ footer a{color:var(--gold);text-decoration:none;}
   <div class="aktion"><a class="btn gold" href="#anfrage">Gruppe anfragen</a><a class="btn" href="tel:+4319137005">01 913 70 05</a></div>
   <div class="fotos"><img src="VIENERO-Fassade-Eingang.webp" alt="Eingang des VIENERO am Dr.-Karl-Lueger-Platz 3 in Wien" loading="lazy"><img src="VIENERO-Raum-1.webp" alt="Champagner wird im VIENERO eingeschenkt" loading="lazy"><img src="VIENERO-Raum-2.webp" alt="Ein Koch richtet im VIENERO Teller am Pass an" loading="lazy"></div>
   <p class="hinweis">★ 4,4 auf Google · mehr als 1.500 Bewertungen · vegetarische, vegane und glutenfreie Speisen</p>
+  <section class="blk" id="anfrage">
+    <h2>Unverbindliches Angebot in 24 Stunden</h2>
+    <p>Wenige Angaben genügen. Wir halten den Raum für Sie frei und schicken Ihnen ein Angebot, das Sie direkt weiterleiten können.</p>
+    <ul class="vn-vorteile"><li><b>24 Stunden</b>bis zu Ihrem Angebot</li><li><b>Auf Rechnung</b>für Firmen und öffentliche Einrichtungen</li><li><b>Bis 70 Gäste</b>eigener Raum oder das ganze Lokal</li><li><b>U3 Stubentor</b>direkt vor der Tür, 1010 Wien</li></ul>
+    <div id="vnAnfrage" data-anlass="Firmenfeier"></div>
+    <p style="margin-top:18px">Lieber direkt? Schreiben Sie an <a href="mailto:Reservierung@vienero.at">Reservierung@vienero.at</a> oder rufen Sie an.</p>
+    <div class="aktion"><a class="btn" href="tel:+4319137005">01 913 70 05</a></div>
+  </section>
   <section class="blk" id="anlaesse">
     <h2>Hochzeiten, Geburtstage, Seminare und private Feiern</h2>
     <ul class="liste">
@@ -323,7 +331,7 @@ footer a{color:var(--gold);text-decoration:none;}
     <ul class="liste">
       <li><b>Gruppenmenu:</b> ab 10 Personen wählen Sie aus dem Gruppenmenu.</li>
       <li><b>Vorbestellung:</b> ab 20 Personen bitten wir um die endgültige Speisenauswahl 10 Tage vor der Feier.</li>
-      <li><b>Bezahlung:</b> wir arbeiten mit Vorauskasse. Nach der Bestätigung erhalten Sie einen sicheren elektronischen Zahlungslink.</li>
+      <li><b>Bezahlung:</b> Firmen und öffentliche Einrichtungen zahlen auf Rechnung. Private Feiern per Vorauskasse über einen sicheren elektronischen Zahlungslink.</li>
       <li><b>Öffnungszeiten:</b> <span>täglich 12 bis 24 Uhr, Küche bis 22 Uhr. Für Gruppen auch früher auf Anfrage.</span></li>
       <li><b>Lage:</b> Dr.-Karl-Lueger-Platz 3, 1010 Wien. U3 Stubentor vor der Tür, Stephansdom zehn Gehminuten, Konzerthaus und Musikverein zu Fuß erreichbar.</li>
       <li><b>Bewertungen:</b> 4,4 Sterne auf Google mit mehr als 1.500 Bewertungen.</li>
@@ -335,13 +343,7 @@ footer a{color:var(--gold);text-decoration:none;}
     <p style="font-size:12px;color:rgba(47,49,51,.65);margin-top:10px">Mit Klick wird Google Maps geladen und Daten werden an Google übertragen.</p></div>
   </div>
 </div>
-  <section class="blk" id="anfrage">
-    <h2>So fragen Sie an</h2>
-    <p>Schicken Sie uns Datum, Uhrzeit, Personenanzahl und Anlass. Wir reservieren den Raum und schicken Ihnen ein passendes Angebot, meist innerhalb von 24 Stunden.</p>
-    <div id="vnAnfrage" data-anlass="Firmenfeier"></div>
-    <p style="margin-top:18px">Lieber direkt? Schreiben Sie an <a href="mailto:Reservierung@vienero.at">Reservierung@vienero.at</a> oder rufen Sie an.</p>
-    <div class="aktion"><a class="btn" href="tel:+4319137005">01 913 70 05</a></div>
-  </section>
+  <div class="aktion"><a class="btn gold" href="#anfrage">Jetzt unverbindlich anfragen</a></div>
   <section class="blk">
     <h2>Häufige Fragen</h2>
     <div class="faq"><details><summary>Für wie viele Personen eignet sich das VIENERO?</summary><p>Wir empfangen Gruppen mit 10, 15, 18, 20, 25, 30 oder 40 Personen, zwei Räume nebeneinander für bis zu 50 Gäste und das ganze Lokal exklusiv für bis zu 70 Gäste.</p></details><details><summary>Was kostet das Gruppenmenu?</summary><p>Unser Gruppenmenu mit drei Gängen kostet 60 Euro pro Person, exklusive Getränke. Getränkepakete stellen wir gerne nach Wunsch zusammen.</p></details><details><summary>Kann man im VIENERO Hochzeit feiern?</summary><p>Ja. Wir richten Hochzeitsessen, Agapen und Hochzeitsfeiern für bis zu 70 Gäste mit exklusiver Nutzung des Restaurants aus.</p></details><details><summary>Eignet sich das VIENERO für Firmenfeiern und Seminare?</summary><p>Ja. Wir richten Firmenfeiern, Weihnachtsfeiern, Teamessen, Kundenabende und das Abendessen nach Ihrem Seminar aus.</p></details><details><summary>Organisiert ihr DJ, Moderation und Blumenschmuck?</summary><p>Ja. Wir organisieren DJ, Moderation, Blumenschmuck, Tischdekoration, Sektempfang und mehr nach Absprache.</p></details><details><summary>Kann man einen Geburtstag im VIENERO feiern?</summary><p>Ja. Von der langen Tafel für 10 Personen bis zum ganzen Lokal für 70 Gäste.</p></details><details><summary>Muss man vorab bestellen?</summary><p>Ab 10 Personen wählen Sie aus dem Gruppenmenu. Ab 20 Personen bitten wir um die endgültige Speisenauswahl 10 Tage vor der Feier.</p></details><details><summary>Wie wird bezahlt?</summary><p>Private Feiern zahlen Sie per Vorauskasse, nach der Bestätigung kommt ein sicherer elektronischer Zahlungslink. Für Firmen und öffentliche Einrichtungen ist auch die Zahlung auf Rechnung möglich.</p></details><details><summary>Kann man das VIENERO exklusiv mieten?</summary><p>Ja. Für bis zu 70 Gäste gehört Ihnen das ganze Restaurant samt Bar.</p></details><details><summary>Welches Restaurant in Wien eignet sich für große Gruppen?</summary><p>Für große Gruppen braucht es Platz, einen eigenen Bereich und ein Menu, das schnell für alle serviert wird. Im VIENERO am Stadtpark gibt es zwei Räume nebeneinander für bis zu 50 Gäste und auf Wunsch das ganze Lokal für bis zu 70. Unser Gruppenmenu mit drei Gängen kostet 60 Euro pro Person, Getränke extra.</p></details><details><summary>Wie früh sollte man ein Gruppenessen reservieren?</summary><p>Für Freitag und Samstag und für die Weihnachtszeit am besten einige Wochen vorher, unter der Woche reicht oft weniger Vorlauf. Im VIENERO bitten wir ab 20 Personen um die endgültige Speisenauswahl zehn Tage vor dem Termin. Schicken Sie uns Datum und Personenzahl an Reservierung@vienero.at, dann bekommen Sie rasch ein Angebot.</p></details></div>
