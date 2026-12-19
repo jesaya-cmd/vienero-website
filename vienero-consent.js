@@ -47,7 +47,7 @@
     var a = document.querySelectorAll('[data-ab]');
     for (var i = 0; i < a.length; i++) if (heute >= a[i].getAttribute('data-ab')) a[i].innerHTML = a[i].getAttribute('data-neu');
     var b = document.querySelectorAll('[data-bis]');
-    for (var j = 0; j < b.length; j++) if (heute >= b[j].getAttribute('data-bis')) b[j].style.display = 'none';
+    for (var j = 0; j < b.length; j++) if (heute >= b[j].getAttribute('data-bis')) b[j].parentNode.removeChild(b[j]);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', datumTexte); else datumTexte();
 

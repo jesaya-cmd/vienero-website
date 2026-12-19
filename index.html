@@ -355,6 +355,18 @@
     .programm .karte .kurz{display:none}
     .programm .karte .mehr{font-size:10px;letter-spacing:.16em}
   }
+  /* Programm: Karten fuellen die Reihe gleichmaessig, egal wie viele gerade sichtbar sind */
+  .programm .karte{display:flex;flex-direction:column}
+  .programm .kachel{display:flex;flex-direction:column;flex:1}
+  .programm .karte .text{display:flex!important;flex-direction:column;flex:1}
+  .programm .karte .kurz{flex:1}
+  .programm .karte .mehr{align-self:flex-start}
+  @media (min-width:1101px){ .programm .saison-reihe{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)} }
+  @media (max-width:1100px){
+    .programm .karte:last-child:nth-child(odd){grid-column:1/-1}
+    .programm .karte:last-child:nth-child(odd) .bild{aspect-ratio:2/1}
+    .programm .karte:last-child:nth-child(odd) .bild img{object-position:50% 78%}
+  }
 </style>
 <style>
   .besuch{padding:clamp(80px,10vw,130px) clamp(16px,4vw,48px);background:var(--creme)}
