@@ -1,3 +1,34 @@
+/* VIENERO: voruebergehend geschlossen (seit 23.12.2026). Zum Wiedereroeffnen diesen Block entfernen. */
+(function () {
+  var en = (document.documentElement.lang || '').indexOf('de') !== 0;
+  var st = document.createElement('style');
+  st.textContent =
+    '#vnBuchen,#tfRahmen,#reservieren,#vnLeiste,#vnAp,.vn-ap-merk,iframe[src*="thefork"],' +
+    'a[href*="reservierung.html"],a[href*="book-a-table"],a[href*="thefork."],a[href$="/reservierung"],a[href="#reservieren"],a[href="#reserve"],#reserve{display:none!important}' +
+    '#vnZu{background:#2F3133;color:#F8F5EE;text-align:center;padding:14px 18px;font:15px/1.55 "Josefin Sans",system-ui,sans-serif;position:relative;z-index:9999}' +
+    '#vnZu b{color:#C8A76A;font-weight:600;letter-spacing:.5px}#vnZu a{color:#C8A76A}';
+  (document.head || document.documentElement).appendChild(st);
+  function zeigen() {
+    if (document.getElementById('vnZu')) return;
+    var d = document.createElement('div');
+    d.id = 'vnZu';
+    d.innerHTML = en
+      ? '<b>VIENERO is temporarily closed.</b> We are working hard to welcome you again soon. Questions about existing reservations or vouchers: <a href="mailto:Reservierung@vienero.at">Reservierung@vienero.at</a>'
+      : '<b>Das VIENERO ist vorübergehend geschlossen.</b> Wir arbeiten daran, Sie bald wieder bei uns begrüßen zu dürfen. Fragen zu bestehenden Reservierungen oder Gutscheinen: <a href="mailto:Reservierung@vienero.at">Reservierung@vienero.at</a>';
+    document.body.insertBefore(d, document.body.firstChild);
+    var s = document.getElementById('status');
+    var zuText = en ? 'Temporarily closed' : 'Vorübergehend geschlossen';
+    function stat() { if (s) s.textContent = zuText; }
+    stat(); setTimeout(stat, 600); setTimeout(stat, 2500);
+    if (/reservierung|book-a-table/.test(location.pathname)) {
+      var w = document.querySelector('.wrap');
+      if (w) w.innerHTML = en
+        ? '<h1>Temporarily closed</h1><p class="lead">VIENERO is temporarily closed and we are not taking reservations at the moment. We look forward to welcoming you again soon.</p><p class="lead">Questions about existing reservations or vouchers: <a href="mailto:Reservierung@vienero.at">Reservierung@vienero.at</a></p>'
+        : '<h1>Vorübergehend geschlossen</h1><p class="lead">Das VIENERO ist vorübergehend geschlossen, Reservierungen sind derzeit nicht möglich. Wir freuen uns darauf, Sie bald wieder bei uns zu begrüßen.</p><p class="lead">Fragen zu bestehenden Reservierungen oder Gutscheinen: <a href="mailto:Reservierung@vienero.at">Reservierung@vienero.at</a></p>';
+    }
+  }
+  if (document.body) zeigen(); else document.addEventListener('DOMContentLoaded', zeigen);
+})();
 /* VIENERO: Einwilligung fuer Google Analytics und Google Ads Messung mit Consent Mode v2. Ohne Zustimmung keine Cookies. */
 (function () {
   var AW = 'AW-18506650716';
