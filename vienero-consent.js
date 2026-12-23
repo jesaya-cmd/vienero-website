@@ -5,8 +5,10 @@
   st.textContent =
     '#vnBuchen,#tfRahmen,#reservieren,#vnLeiste,#vnAp,.vn-ap-merk,iframe[src*="thefork"],' +
     'a[href*="reservierung.html"],a[href*="book-a-table"],a[href*="thefork."],a[href$="/reservierung"],a[href="#reservieren"],a[href="#reserve"],#reserve{display:none!important}' +
-    '#vnZu{background:#2F3133;color:#F8F5EE;text-align:center;padding:14px 18px;font:15px/1.55 "Josefin Sans",system-ui,sans-serif;position:relative;z-index:9999}' +
-    '#vnZu b{color:#C8A76A;font-weight:600;letter-spacing:.5px}#vnZu a{color:#C8A76A}';
+    '#vnZu{background:#C8A76A;color:#1f2022;text-align:center;padding:22px 20px 20px;font:17px/1.55 "Josefin Sans",system-ui,sans-serif;position:sticky;top:0;z-index:9999;box-shadow:0 2px 14px rgba(0,0,0,.25)}' +
+    '#vnZu b{display:block;font:400 clamp(26px,4vw,40px)/1.1 "League Gothic","Arial Narrow",sans-serif;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px}' +
+    '#vnZu a{color:#1f2022;font-weight:600}' +
+    '@media (max-width:600px){#vnZu{font-size:15px;padding:16px 14px}}';
   (document.head || document.documentElement).appendChild(st);
   function zeigen() {
     if (document.getElementById('vnZu')) return;
